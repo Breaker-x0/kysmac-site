@@ -1,4 +1,4 @@
-/* Kysmac Technologies — Interactive UI & On-Device Drishti Leak Report */
+/* Kysmac Technologies — Interactive UI & On-Device Lumen Leak Report */
 (function () {
   // Mobile menu
   const menuBtn = document.getElementById('menuBtn');
@@ -35,8 +35,8 @@
     });
   });
 
-  // Arjuna interactive sample scenarios
-  const ARJUNA_SCENARIOS = {
+  // Prime interactive sample scenarios
+  const PRIME_SCENARIOS = {
     expiry: {
       badge: 'Drifting',
       badgeClass: 'badge badge-red',
@@ -84,55 +84,55 @@
     },
   };
 
-  const scenarioBtns = Array.from(document.querySelectorAll('[data-arjuna-scenario]'));
-  function setArjunaScenario(key) {
-    const s = ARJUNA_SCENARIOS[key];
+  const scenarioBtns = Array.from(document.querySelectorAll('[data-prime-scenario]'));
+  function setPrimeScenario(key) {
+    const s = PRIME_SCENARIOS[key];
     if (!s) return;
-    scenarioBtns.forEach((b) => b.classList.toggle('active', b.dataset.arjunaScenario === key));
-    const badge = document.getElementById('arjunaTodayBadge');
+    scenarioBtns.forEach((b) => b.classList.toggle('active', b.dataset.primeScenario === key));
+    const badge = document.getElementById('primeTodayBadge');
     if (badge) {
       badge.textContent = s.badge;
       badge.className = s.badgeClass;
     }
     const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-    setText('arjunaTodayWindow', s.todayWindow);
-    setText('arjunaTodaySize', s.todaySize);
-    setText('arjunaTodayPace', s.todayPace);
-    setText('arjunaTodayAction', s.todayAction);
-    setText('arjunaBestWindow', s.bestWindow);
-    setText('arjunaBestSize', s.bestSize);
-    setText('arjunaBestPace', s.bestPace);
-    setText('arjunaBestAction', s.bestAction);
-    setText('arjunaVerdict', s.verdict);
-    const alignEl = document.getElementById('arjunaAlignVal');
+    setText('primeTodayWindow', s.todayWindow);
+    setText('primeTodaySize', s.todaySize);
+    setText('primeTodayPace', s.todayPace);
+    setText('primeTodayAction', s.todayAction);
+    setText('primeBestWindow', s.bestWindow);
+    setText('primeBestSize', s.bestSize);
+    setText('primeBestPace', s.bestPace);
+    setText('primeBestAction', s.bestAction);
+    setText('primeVerdict', s.verdict);
+    const alignEl = document.getElementById('primeAlignVal');
     if (alignEl) {
       alignEl.textContent = s.align + '%';
       alignEl.style.color = s.color;
     }
-    const fill = document.getElementById('arjunaMeterFill');
+    const fill = document.getElementById('primeMeterFill');
     if (fill) {
       fill.style.width = s.align + '%';
       fill.style.background = s.color;
     }
   }
-  scenarioBtns.forEach((btn) => btn.addEventListener('click', () => setArjunaScenario(btn.dataset.arjunaScenario)));
+  scenarioBtns.forEach((btn) => btn.addEventListener('click', () => setPrimeScenario(btn.dataset.primeScenario)));
 
-  // Kallanai interactive sweep arithmetic (pure contribution math, zero return promises)
-  const sweepBtns = Array.from(document.querySelectorAll('[data-kallanai-amt]'));
-  function setKallanaiAmt(amt) {
+  // Phoenix interactive sweep arithmetic (pure contribution math, zero return promises)
+  const sweepBtns = Array.from(document.querySelectorAll('[data-phoenix-amt]'));
+  function setPhoenixAmt(amt) {
     const n = Number(amt) || 500;
-    sweepBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.kallanaiAmt) === n));
+    sweepBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.phoenixAmt) === n));
     const fmt = (v) => '₹' + v.toLocaleString('en-IN');
-    const perBreak = document.getElementById('kallanaiPerBreak');
-    const monthly = document.getElementById('kallanaiMonthly');
-    const annual = document.getElementById('kallanaiAnnual');
+    const perBreak = document.getElementById('phoenixPerBreak');
+    const monthly = document.getElementById('phoenixMonthly');
+    const annual = document.getElementById('phoenixAnnual');
     if (perBreak) perBreak.textContent = fmt(n);
     if (monthly) monthly.textContent = fmt(n * 4) + ' / month redirected';
     if (annual) annual.textContent = fmt(n * 48) + ' / yr';
   }
-  sweepBtns.forEach((btn) => btn.addEventListener('click', () => setKallanaiAmt(btn.dataset.kallanaiAmt)));
+  sweepBtns.forEach((btn) => btn.addEventListener('click', () => setPhoenixAmt(btn.dataset.phoenixAmt)));
 
-  // On-Device Drishti Leak Report Engine
+  // On-Device Lumen Leak Report Engine
   const E = window.KysmacLeakEngine;
   if (!E) return;
 
@@ -189,6 +189,7 @@
         const opt = document.createElement('option');
         opt.value = h;
         opt.textContent = rawHeaders[idx] || h;
+        opt.setAttribute('translate', 'no');
         sel.appendChild(opt);
       });
     });
@@ -427,7 +428,7 @@
     previewReceiptBtn.addEventListener('click', () => {
       if (!currentAnalysis) return;
       const open = receiptWrap.classList.toggle('open');
-      previewReceiptBtn.textContent = open ? 'Hide Mudra Receipt' : 'Preview Mudra Receipt';
+      previewReceiptBtn.textContent = open ? 'Hide Forge Receipt' : 'Preview Forge Receipt';
       if (open) {
         E.renderDisciplineReceipt(receiptCanvas, currentAnalysis, currentReplay);
       }
@@ -439,11 +440,17 @@
       if (!currentAnalysis) return;
       E.renderDisciplineReceipt(receiptCanvas, currentAnalysis, currentReplay);
       const link = document.createElement('a');
-      link.download = 'kysmac-mudra-receipt.png';
+      link.download = 'kysmac-forge-receipt.png';
       link.href = receiptCanvas.toDataURL('image/png');
       link.click();
     });
   }
+
+  document.addEventListener('kysmac:languagechange', () => {
+    if (receiptWrap && receiptWrap.classList.contains('open') && receiptCanvas && currentAnalysis) {
+      E.renderDisciplineReceipt(receiptCanvas, currentAnalysis, currentReplay);
+    }
+  });
 
   // Initialise default sample on load
   loadCsvText(E.SAMPLE_ZERODHA_CSV, 'On-device · Illustrative Sample');
