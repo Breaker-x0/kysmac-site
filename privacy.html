@@ -4,13 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Kysmac Technologies</title>
+  <meta name="description" content="DPDP Act 2023 compliant Privacy Policy for Kysmac Technologies. The Leak Report runs 100% on-device in your browser." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
   <header class="nav">
     <div class="container nav-inner">
       <a href="index.html" class="brand-link">
@@ -28,36 +31,81 @@
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" class="container">
     <article class="legal-article">
-      <div class="eyebrow"><span class="eyebrow-dot"></span>LEGAL · EFFECTIVE DECEMBER 2026</div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>LEGAL · DPDP ACT 2023 · EFFECTIVE DECEMBER 2026</div>
       <h1>Privacy Policy</h1>
-      <p><strong>Entity:</strong> Kysmac Technologies (Sole Proprietorship, Udyam Registration: UDYAM-TN-13-0045431, Tamil Nadu, India).</p>
+      <p>
+        <strong>Data Fiduciary:</strong> Maniraj Sivashankaran, trading as <strong>Kysmac Technologies</strong> (Sole Proprietorship, Udyam Registration: <span class="mono">UDYAM-TN-13-0045431</span>), Vedaranyam, Tamil Nadu, India.
+      </p>
+      <p>
+        This Privacy Policy explains how Kysmac Technologies handles personal data in accordance with the <strong>Digital Personal Data Protection Act, 2023 (DPDP Act, India)</strong> and applicable rules.
+      </p>
 
-      <h2>1. What We Collect</h2>
+      <h2>1. On-Device Leak Report (Zero Upload)</h2>
+      <p>
+        The free Kysmac Leak Report on this website runs <strong>100% on-device inside your web browser</strong>. When you select or drop a broker tradebook CSV, your file is parsed and analysed locally in your device's memory. Neither your CSV file, your trade history, your instrument names, nor your P&amp;L figures are uploaded to Kysmac servers or any third party.
+      </p>
+
+      <h2>2. Personal Data We Collect &amp; Purposes of Processing</h2>
+      <p>Currently, this public website does not capture personal data, run advertising trackers, or set marketing cookies. When Kysmac Guard launches for subscribers, we will process personal data strictly for the following specified purposes:</p>
       <ul>
-        <li><strong>Waitlist &amp; contact details:</strong> Email address, selected broker, and trading focus when you request early access.</li>
-        <li><strong>Tradebook CSVs (Leak Report):</strong> Historical trade logs you voluntarily upload to generate your personal Leak Report.</li>
-        <li><strong>Broker API Tokens (Kysmac Guard):</strong> Limited daily OAuth access tokens issued by your broker when you connect Guard. We never collect or store your broker password, PIN, or TOTP.</li>
+        <li><strong>Account &amp; billing administration:</strong> Name, contact email, and subscription billing status to provide access to Kysmac Guard and process 30-day refunds or cancellations.</li>
+        <li><strong>Trader-configured risk protection (Kysmac Guard):</strong> Your configured rule thresholds (daily loss cap, lot limits, cooldowns, session windows), daily expiring broker OAuth access tokens (when connected through broker-approved, exchange-empanelled routes), and timestamped rule-enforcement audit logs. We never collect, see, or store your broker password, PIN, or TOTP.</li>
+        <li><strong>Support &amp; grievance handling:</strong> Correspondence you voluntarily send to our Grievance Officer.</li>
       </ul>
 
-      <h2>2. How We Protect Your Data</h2>
-      <p>Each Guard user's API token and activity telemetry is encrypted using a per-user encryption key. Access tokens expire daily per broker/exchange rules and can be revoked by you in one click at any time.</p>
-
-      <h2>3. What We Never Do With Your Data</h2>
+      <h2>3. Data Minimisation &amp; Security Safeguards</h2>
       <ul>
-        <li>We never sell, rent, or share your personal trade history or contact details with third parties, brokers, or advertisers.</li>
-        <li>We never publish your personal P&amp;L or trading records without your explicit, written consent.</li>
+        <li>We collect the minimum personal data strictly required for the stated purpose.</li>
+        <li>Each Guard subscriber's broker API token and activity logs are encrypted at rest using an isolated per-user encryption key.</li>
+        <li>Broker OAuth access tokens expire daily under Indian exchange rules and can be revoked by you in one click at any time.</li>
+        <li>We never sell, rent, or monetise your personal data or trade history, and never share it with brokers, advertisers, or signal providers.</li>
       </ul>
 
-      <h2>4. Deletion &amp; Contact</h2>
-      <p>You may request deletion of your waitlist record, uploaded CSVs, or Guard logs at any time by emailing <span class="mono">waitlist@kysmac.com</span>.</p>
+      <h2>4. Retention Periods</h2>
+      <ul>
+        <li><strong>Leak Report CSVs:</strong> Not collected or retained on our servers (processed locally in browser memory and cleared when you close or reload the tab).</li>
+        <li><strong>Broker OAuth tokens (Guard):</strong> Automatically expire daily and are purged immediately upon disconnect or account closure.</li>
+        <li><strong>Guard activity logs &amp; rule configs:</strong> Retained while your subscription is active and deleted within 30 days of account deletion, unless retention is required by Indian law (such as tax or statutory audit records).</li>
+        <li><strong>Billing &amp; tax records:</strong> Retained for the statutory period required under Indian tax and accounting law.</li>
+      </ul>
+
+      <h2>5. Data Processors &amp; Data Location</h2>
+      <p>
+        This static website is hosted via GitHub Pages (GitHub, Inc.), which may process standard HTTP server access logs (such as IP address and user agent) under its own privacy policy. When Kysmac Guard launches, subscriber databases, encrypted tokens, and audit logs will be hosted on infrastructure located in <strong>India</strong> (or in jurisdictions permitted under the DPDP Act, 2023), using vetted infrastructure and payment processors bound by written data-processing obligations.
+      </p>
+
+      <h2>6. Consent &amp; Withdrawal of Consent</h2>
+      <p>
+        Where processing relies on your consent, we request clear, itemised, affirmative consent before collecting data. You may withdraw your consent at any time with the same ease as giving it—by disconnecting your broker in Kysmac Guard, deleting your account, or writing to our Grievance Officer. Withdrawal of consent stops future processing (subject to statutory retention requirements) without affecting the lawfulness of prior processing.
+      </p>
+
+      <h2>7. Your Rights Under the DPDP Act, 2023</h2>
+      <p>As a Data Principal under Indian law, you have the right to:</p>
+      <ul>
+        <li><strong>Access:</strong> Request a summary of personal data being processed and the identities of data processors with whom it is shared.</li>
+        <li><strong>Correction &amp; Erasure:</strong> Request correction, completion, updating, or erasure of your personal data.</li>
+        <li><strong>Grievance Redressal:</strong> Raise any privacy concern or complaint directly with our Grievance Officer, and escalate to the Data Protection Board of India if unresolved.</li>
+        <li><strong>Nomination:</strong> Nominate another individual to exercise your rights under the DPDP Act in the event of death or incapacity.</li>
+      </ul>
+
+      <h2>8. Grievance Officer &amp; Contact</h2>
+      <p>
+        <strong>Grievance Officer:</strong> Maniraj Sivashankaran<br />
+        <strong>Entity:</strong> Kysmac Technologies (Proprietor: Maniraj Sivashankaran)<br />
+        <strong>Location:</strong> Vedaranyam, Tamil Nadu, India<br />
+        <strong>Contact:</strong> Via the contact address published on <span class="mono">kysmac.com</span>.
+        <!-- TODO: replace placeholder with working contact email once kysmac.com email is configured -->
+        <br /><span class="mono" style="color:var(--brass);">[TODO: Working contact email to be published on kysmac.com once domain email is active]</span>
+      </p>
+      <p>We aim to acknowledge privacy and grievance requests within 72 hours and resolve them within 15 business days.</p>
     </article>
   </main>
 
   <footer class="footer">
     <div class="container">
-      <div class="footer-entity">Kysmac Technologies · UDYAM-TN-13-0045431 · kysmac.com</div>
+      <div class="footer-entity">Kysmac Technologies · Proprietor: Maniraj Sivashankaran · UDYAM-TN-13-0045431 · Vedaranyam, Tamil Nadu, India · kysmac.com</div>
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="terms.html">Terms of Service</a>
