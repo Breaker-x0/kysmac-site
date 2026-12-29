@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1200px;
+    height: 630px;
+    background: #090A0D;
+    color: #F7F6F2;
+    font-family: 'Inter', sans-serif;
+    padding: 64px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at 75% 30%, black 10%, transparent 75%);
+  }
+  .glow {
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 560px;
+    height: 560px;
+    background: radial-gradient(circle, rgba(212,168,83,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand svg { width: 48px; height: 48px; }
+  .brand-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #D4A853;
+    border: 1px solid rgba(212,168,83,0.35);
+    background: rgba(212,168,83,0.08);
+    padding: 8px 16px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+  }
+  .mid {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+  h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    margin-bottom: 22px;
+  }
+  h1 span { color: #D4A853; }
+  p {
+    font-size: 23px;
+    line-height: 1.45;
+    color: #A1A7B5;
+    max-width: 780px;
+  }
+  .bot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    position: relative;
+    z-index: 2;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: #8A91A0;
+  }
+  .bot strong { color: #F7F6F2; }
+</style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="glow"></div>
+  <div class="top">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0B0C10"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  <path d="M16 14H24V50H16V14Z" fill="#F7F6F2"/>
+  <path d="M27.5 31.2L43.5 14H52.5L35.2 32.5L27.5 31.2Z" fill="#D4A853"/>
+  <path d="M31.5 30.8L52.5 50H42.8L26.5 34.8L31.5 30.8Z" fill="#F7F6F2"/>
+  <rect x="16" y="46.5" width="8" height="3.5" fill="#D4A853"/>
+</svg>
+      <div class="brand-name">KYSMAC</div>
+    </div>
+    <div class="badge">KYSMAC TECHNOLOGIES · INDIA</div>
+  </div>
+  <div class="mid">
+    <h1>Keep the rules you set<br>for your <span>money</span>.</h1>
+    <p>Free Leak Report for Indian traders &amp; session-adaptive Kysmac Guard through your own broker API. Not SEBI-registered. No tips. Pure discipline.</p>
+  </div>
+  <div class="bot">
+    <div><strong>kysmac.com</strong> · UDYAM-TN-13-0045431</div>
+    <div>Leak Report ₹0 · Kysmac Guard ₹499/mo</div>
+  </div>
+</body>
+</html>
