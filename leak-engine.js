@@ -603,6 +603,35 @@
   // Shareable anonymised Discipline Receipt (Canvas -> PNG)
   // STRICT: NO instrument names and NO P&L totals — only rule-kept % and leak categories.
   function renderDisciplineReceipt(canvas, analysis, replay) {
+    const nativeFillText = canvas.getContext('2d').fillText;
+    const i18n = global.KysmacI18n;
+    if (i18n && i18n.lang === 'ta') {
+      const c = canvas.getContext('2d');
+      c.fillText = function (text, x, y) {
+        const translated = i18n.t(text);
+        if (translated !== String(text)) {
+          const oldFont = c.font;
+          c.font = oldFont + ', "Noto Sans Tamil", sans-serif';
+          const left = x;
+          let width = canvas.width - 72 - left;
+          if (x === canvas.width - 222) width = 138;
+          if (x === canvas.width - 166) width = 70;
+          nativeFillText.call(c, translated, x, y, Math.max(30, width));
+          c.font = oldFont;
+        } else {
+          nativeFillText.call(c, text, x, y);
+        }
+      };
+      try {
+        return renderReceiptContent(canvas, analysis, replay);
+      } finally {
+        delete c.fillText;
+      }
+    }
+    return renderReceiptContent(canvas, analysis, replay);
+  }
+
+  function renderReceiptContent(canvas, analysis, replay) {
     const W = 760;
     const H = 920;
     canvas.width = W;
