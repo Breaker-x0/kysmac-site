@@ -1,11 +1,6 @@
-/* ============================================================
-   Kysmac Technologies — Interactive Behaviour & On-Device Leak Report UI
-   ============================================================ */
-
+/* Kysmac Technologies — Interactive UI & On-Device Drishti Leak Report */
 (function () {
-  'use strict';
-
-  // 1. Mobile Navigation Drawer
+  // Mobile menu
   const menuBtn = document.getElementById('menuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
   if (menuBtn && mobileDrawer) {
@@ -21,153 +16,7 @@
     });
   }
 
-  // Accessible arrow-key helper for any role="tablist"
-  function attachTabKeyboard(buttons, onActivate) {
-    buttons.forEach((btn, idx) => {
-      btn.addEventListener('keydown', (e) => {
-        let nextIdx = null;
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (idx + 1) % buttons.length;
-        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') nextIdx = (idx - 1 + buttons.length) % buttons.length;
-        else if (e.key === 'Home') nextIdx = 0;
-        else if (e.key === 'End') nextIdx = buttons.length - 1;
-        if (nextIdx !== null) {
-          e.preventDefault();
-          buttons[nextIdx].focus();
-          onActivate(buttons[nextIdx]);
-        }
-      });
-    });
-  }
-
-  // 2. Hero Product Showcase Tabs
-  const tabBtns = Array.from(document.querySelectorAll('[data-tab-target]'));
-  const tabPanels = Array.from(document.querySelectorAll('[data-tab-panel]'));
-  function activateShowcaseTab(btn) {
-    const target = btn.getAttribute('data-tab-target');
-    tabBtns.forEach((b) => {
-      const isSelected = b === btn;
-      b.classList.toggle('active', isSelected);
-      b.setAttribute('aria-selected', String(isSelected));
-      b.setAttribute('tabindex', isSelected ? '0' : '-1');
-    });
-    tabPanels.forEach((p) => {
-      p.classList.toggle('active', p.getAttribute('data-tab-panel') === target);
-    });
-  }
-  tabBtns.forEach((btn) => btn.addEventListener('click', () => activateShowcaseTab(btn)));
-  attachTabKeyboard(tabBtns, activateShowcaseTab);
-
-  // 3. Setup Stepper Tabs
-  const stepItems = Array.from(document.querySelectorAll('[data-onboard-step]'));
-  const stepViews = Array.from(document.querySelectorAll('[data-onboard-view]'));
-  function activateStep(btn) {
-    const step = btn.getAttribute('data-onboard-step');
-    stepItems.forEach((s) => {
-      const active = s === btn;
-      s.classList.toggle('active', active);
-      s.setAttribute('aria-selected', String(active));
-      s.setAttribute('tabindex', active ? '0' : '-1');
-    });
-    stepViews.forEach((v) => {
-      v.style.display = v.getAttribute('data-onboard-view') === step ? 'block' : 'none';
-    });
-  }
-  stepItems.forEach((item) => item.addEventListener('click', () => activateStep(item)));
-  attachTabKeyboard(stepItems, activateStep);
-
-  // 4. Interactive Indian Market Session Volatility Panel
-  const SESSIONS = {
-    open: {
-      window: '09:15 – 09:45 IST · NSE Opening Volatility',
-      instrument: 'Nifty 50 & Bank Nifty Options / NSE F&O',
-      summary:
-        'Opening auctions carry wide bid-ask spreads and sudden 30–60 second wicks. Fixed tight stops get triggered quickly. Guard widens your initial stop buffer using live opening ATR and switches to normal trailing once liquidity settles.',
-      sl: { label: '1.8× ATR', pct: 82 },
-      tp: { label: 'Scaled TP', pct: 70 },
-      trail: { label: 'Delayed 3m', pct: 40 },
-      volTag: 'HIGH VOLATILITY · SPIKE FILTER ON',
-    },
-    morning: {
-      window: '09:45 – 11:30 IST · Morning Trend Window',
-      instrument: 'Nifty 50, Bank Nifty & NSE Intraday Equities',
-      summary:
-        'Cleanest directional flow and deepest order books. Guard attaches tighter structure-based Auto Stop-Loss, stages partial Auto Take-Profit targets, and trails smoothly behind swing liquidity.',
-      sl: { label: '1.1× ATR', pct: 52 },
-      tp: { label: '1.8R / 3.0R', pct: 86 },
-      trail: { label: 'Active Swing', pct: 78 },
-      volTag: 'BALANCED LIQUIDITY · TREND MODE',
-    },
-    midday: {
-      window: '11:30 – 13:30 IST · Mid-Day Lull & Chop',
-      instrument: 'Nifty & Bank Nifty Option Buyers / Scalpers',
-      summary:
-        'Theta decay dominates while range narrows and false breakouts multiply. Guard alerts you to your No-Trade Window or tightens exposure caps and trailing stops to reduce chop losses.',
-      sl: { label: '0.8× ATR', pct: 35 },
-      tp: { label: 'Quick Book', pct: 48 },
-      trail: { label: 'Tight Step', pct: 88 },
-      volTag: 'LOW MOMENTUM · CHOP ALERT MODE',
-    },
-    close: {
-      window: '14:30 – 15:30 IST · Closing Hour & Expiry Gamma',
-      instrument: 'Weekly / Monthly Index Expiry Contracts',
-      summary:
-        'Institutional rebalancing and expiry gamma can flip an option premium 40% in two minutes. Guard accelerates trailing steps, prepares hard stop exits, and enforces your daily loss cap alert.',
-      sl: { label: '1.4× ATR', pct: 68 },
-      tp: { label: 'Auto Lock', pct: 92 },
-      trail: { label: 'Fast Gamma', pct: 95 },
-      volTag: 'EXPIRY GAMMA · FAST TRAIL ACTIVE',
-    },
-    mcx: {
-      window: '17:00 – 23:30 IST · MCX Evening Session',
-      instrument: 'MCX Crude Oil, Natural Gas, Gold & Silver',
-      summary:
-        'US macro data releases create sharp evening spikes on MCX. Guard shifts to event-aware volatility bands and prepares protective exits when your rupee loss ceiling is hit.',
-      sl: { label: '1.6× ATR', pct: 76 },
-      tp: { label: 'Event Target', pct: 74 },
-      trail: { label: 'Vol-Adjusted', pct: 68 },
-      volTag: 'GLOBAL MACRO · EVENT BUFFER ON',
-    },
-  };
-
-  const sessionBtns = Array.from(document.querySelectorAll('[data-session]'));
-  const sessionPanel = document.getElementById('session-detail-panel');
-  const sWindow = document.getElementById('sWindow');
-  const sInstrument = document.getElementById('sInstrument');
-  const sSummary = document.getElementById('sSummary');
-  const sVolTag = document.getElementById('sVolTag');
-  const barSL = document.getElementById('barSL');
-  const barTP = document.getElementById('barTP');
-  const barTrail = document.getElementById('barTrail');
-  const valSL = document.getElementById('valSL');
-  const valTP = document.getElementById('valTP');
-  const valTrail = document.getElementById('valTrail');
-
-  function activateSession(btn) {
-    const key = btn.getAttribute('data-session');
-    const data = SESSIONS[key];
-    if (!data) return;
-    sessionBtns.forEach((b) => {
-      const active = b === btn;
-      b.classList.toggle('active', active);
-      b.setAttribute('aria-selected', String(active));
-      b.setAttribute('tabindex', active ? '0' : '-1');
-    });
-    if (sessionPanel) sessionPanel.setAttribute('aria-labelledby', btn.id);
-    if (sWindow) sWindow.textContent = data.window;
-    if (sInstrument) sInstrument.textContent = data.instrument;
-    if (sSummary) sSummary.textContent = data.summary;
-    if (sVolTag) sVolTag.textContent = data.volTag;
-    if (barSL) barSL.style.width = data.sl.pct + '%';
-    if (barTP) barTP.style.width = data.tp.pct + '%';
-    if (barTrail) barTrail.style.width = data.trail.pct + '%';
-    if (valSL) valSL.textContent = data.sl.label;
-    if (valTP) valTP.textContent = data.tp.label;
-    if (valTrail) valTrail.textContent = data.trail.label;
-  }
-  sessionBtns.forEach((btn) => btn.addEventListener('click', () => activateSession(btn)));
-  attachTabKeyboard(sessionBtns, activateSession);
-
-  // 5. FAQ Accordion
+  // FAQ Accordion
   const faqItems = document.querySelectorAll('.faq-item');
   faqItems.forEach((item) => {
     const btn = item.querySelector('.faq-q');
@@ -186,14 +35,106 @@
     });
   });
 
-  // 6. On-Device Leak Report UI (P1-11)
-  const Engine = window.KysmacLeakEngine;
-  if (!Engine) return;
+  // Arjuna interactive sample scenarios
+  const ARJUNA_SCENARIOS = {
+    expiry: {
+      badge: 'Drifting',
+      badgeClass: 'badge badge-red',
+      todayWindow: '13:45–15:10 IST',
+      todaySize: '4.0× calm size',
+      todayPace: '6 entries in 14 min',
+      todayAction: 'Chasing after loss',
+      bestWindow: '09:30–11:15 IST',
+      bestSize: '1.0× fixed lot',
+      bestPace: 'Max 2 / hour',
+      bestAction: '15-min pause post-loss',
+      align: 34,
+      color: 'var(--red)',
+      verdict: 'Illustrative drift: this late-session burst pattern cost ₹18,400 across 9 similar past sessions.',
+    },
+    calm: {
+      badge: 'Aligned',
+      badgeClass: 'badge badge-green',
+      todayWindow: '09:35–10:50 IST',
+      todaySize: '1.0× fixed lot',
+      todayPace: '2 entries in 75 min',
+      todayAction: 'Waiting for setup',
+      bestWindow: '09:30–11:15 IST',
+      bestSize: '1.0× fixed lot',
+      bestPace: 'Max 2 / hour',
+      bestAction: '15-min pause post-loss',
+      align: 94,
+      color: 'var(--green)',
+      verdict: 'Illustrative alignment: today’s timing, sizing, and spacing closely match your calmest sessions.',
+    },
+    sip: {
+      badge: 'Off-Plan',
+      badgeClass: 'badge badge-red',
+      todayWindow: 'Drawdown week',
+      todaySize: 'SIP paused (₹0)',
+      todayPace: '2 redemptions / 30d',
+      todayAction: 'Reacting to headlines',
+      bestWindow: 'Monthly SIP date',
+      bestSize: '₹15,000 fixed SIP',
+      bestPace: '0 panic exits',
+      bestAction: 'Hold through volatility',
+      align: 41,
+      color: 'var(--red)',
+      verdict: 'Illustrative gap: past SIP pauses during drawdowns widened your return vs. fund return by 4.2%.',
+    },
+  };
 
-  let currentParsed = null;
-  let currentTrades = [];
-  let currentAnalysis = null;
-  let currentReplay = null;
+  const scenarioBtns = Array.from(document.querySelectorAll('[data-arjuna-scenario]'));
+  function setArjunaScenario(key) {
+    const s = ARJUNA_SCENARIOS[key];
+    if (!s) return;
+    scenarioBtns.forEach((b) => b.classList.toggle('active', b.dataset.arjunaScenario === key));
+    const badge = document.getElementById('arjunaTodayBadge');
+    if (badge) {
+      badge.textContent = s.badge;
+      badge.className = s.badgeClass;
+    }
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setText('arjunaTodayWindow', s.todayWindow);
+    setText('arjunaTodaySize', s.todaySize);
+    setText('arjunaTodayPace', s.todayPace);
+    setText('arjunaTodayAction', s.todayAction);
+    setText('arjunaBestWindow', s.bestWindow);
+    setText('arjunaBestSize', s.bestSize);
+    setText('arjunaBestPace', s.bestPace);
+    setText('arjunaBestAction', s.bestAction);
+    setText('arjunaVerdict', s.verdict);
+    const alignEl = document.getElementById('arjunaAlignVal');
+    if (alignEl) {
+      alignEl.textContent = s.align + '%';
+      alignEl.style.color = s.color;
+    }
+    const fill = document.getElementById('arjunaMeterFill');
+    if (fill) {
+      fill.style.width = s.align + '%';
+      fill.style.background = s.color;
+    }
+  }
+  scenarioBtns.forEach((btn) => btn.addEventListener('click', () => setArjunaScenario(btn.dataset.arjunaScenario)));
+
+  // Kallanai interactive sweep arithmetic (pure contribution math, zero return promises)
+  const sweepBtns = Array.from(document.querySelectorAll('[data-kallanai-amt]'));
+  function setKallanaiAmt(amt) {
+    const n = Number(amt) || 500;
+    sweepBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.kallanaiAmt) === n));
+    const fmt = (v) => '₹' + v.toLocaleString('en-IN');
+    const perBreak = document.getElementById('kallanaiPerBreak');
+    const monthly = document.getElementById('kallanaiMonthly');
+    const annual = document.getElementById('kallanaiAnnual');
+    if (perBreak) perBreak.textContent = fmt(n);
+    if (monthly) monthly.textContent = fmt(n * 4) + ' / month redirected';
+    if (annual) annual.textContent = fmt(n * 48) + ' / yr';
+  }
+  sweepBtns.forEach((btn) => btn.addEventListener('click', () => setKallanaiAmt(btn.dataset.kallanaiAmt)));
+
+  // On-Device Drishti Leak Report Engine
+  const E = window.KysmacLeakEngine;
+  if (!E) return;
 
   const dropzone = document.getElementById('csvDropzone');
   const fileInput = document.getElementById('csvFileInput');
@@ -216,201 +157,205 @@
   const ruleMaxTrades = document.getElementById('ruleMaxTrades');
   const ruleCooldown = document.getElementById('ruleCooldown');
   const replayVerdict = document.getElementById('replayVerdict');
+
   const previewReceiptBtn = document.getElementById('previewReceiptBtn');
   const downloadReceiptBtn = document.getElementById('downloadReceiptBtn');
   const receiptWrap = document.getElementById('receiptPreviewWrap');
   const receiptCanvas = document.getElementById('receiptCanvas');
 
+  let currentParsed = null;
+  let currentTrades = [];
+  let currentAnalysis = null;
+  let currentReplay = null;
+
   function showErr(msg) {
     if (!errBox) return;
     if (!msg) {
-      errBox.classList.remove('show');
       errBox.textContent = '';
+      errBox.classList.remove('show');
     } else {
-      errBox.classList.add('show');
       errBox.textContent = msg;
+      errBox.classList.add('show');
     }
   }
 
   function populateMapper(headers, rawHeaders) {
-    const selects = ['mapSymbol', 'mapSide', 'mapQty', 'mapPriceOrPnl', 'mapTime', 'mapCloseTime', 'mapCharges'];
-    selects.forEach((id) => {
+    const ids = ['mapSymbol', 'mapSide', 'mapQty', 'mapPriceOrPnl', 'mapTime', 'mapCloseTime', 'mapCharges'];
+    ids.forEach((id) => {
       const sel = document.getElementById(id);
       if (!sel) return;
       sel.innerHTML = '<option value="">— None —</option>';
-      headers.forEach((h, i) => {
+      headers.forEach((h, idx) => {
         const opt = document.createElement('option');
         opt.value = h;
-        opt.textContent = rawHeaders[i] || h;
+        opt.textContent = rawHeaders[idx] || h;
         sel.appendChild(opt);
       });
     });
-
-    // Best-effort preselect
-    const pickFirst = (candidates) => candidates.find((c) => headers.includes(c)) || '';
+    const pick = (patterns) => headers.find((h) => patterns.some((p) => h.includes(p))) || '';
     const setVal = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
-    setVal('mapSymbol', pickFirst(['symbol', 'tradingsymbol', 'scrip name', 'trading symbol', 'instrument', 'scrip']));
-    setVal('mapSide', pickFirst(['trade_type', 'buy/sell', 'transaction type', 'side', 'type']));
-    setVal('mapQty', pickFirst(['quantity', 'qty', 'traded quantity', 'lots']));
-    setVal('mapPriceOrPnl', pickFirst(['price', 'trade price', 'avg price', 'pnl', 'profit', 'net_pnl']));
-    setVal('mapTime', pickFirst(['order_execution_time', 'trade time', 'open_time', 'order time', 'trade_date', 'date']));
-    setVal('mapCloseTime', pickFirst(['close_time', 'exit_time']));
-    setVal('mapCharges', pickFirst(['charges', 'brokerage', 'commission', 'total charges', 'fees']));
+    setVal('mapSymbol', pick(['symbol', 'scrip', 'instrument', 'contract']));
+    setVal('mapSide', pick(['trade_type', 'side', 'buy/sell', 'type', 'transaction']));
+    setVal('mapQty', pick(['quantity', 'qty', 'filled']));
+    setVal('mapPriceOrPnl', pick(['price', 'pnl', 'p&l', 'profit', 'net']));
+    setVal('mapTime', pick(['order_execution_time', 'execution_time', 'trade_time', 'time', 'date']));
+    setVal('mapCloseTime', pick(['exit_time', 'close_time']));
+    setVal('mapCharges', pick(['charges', 'brokerage', 'fee', 'commission']));
   }
 
   function renderCurveSvg(analysis) {
     if (!curveSvg) return;
-    const pts = [0, ...analysis.curve];
-    const W = 640;
-    const H = 210;
-    const padL = 56;
-    const padR = 20;
-    const padT = 20;
-    const padB = 26;
-    const minV = Math.min(0, ...pts);
-    const maxV = Math.max(1000, ...pts);
-    const range = Math.max(1, maxV - minV);
+    const pts = analysis.curve || [];
+    if (!pts.length) {
+      curveSvg.innerHTML = '<text x="270" y="85" text-anchor="middle" fill="#7F8799" font-size="12" font-family="JetBrains Mono">No trade points to plot</text>';
+      return;
+    }
+    const W = 540, H = 165, padL = 12, padR = 12, padT = 22, padB = 22;
+    const vals = [0, ...pts];
+    const minV = Math.min(...vals, 0);
+    const maxV = Math.max(...vals, 0);
+    const span = Math.max(maxV - minV, 1);
+    const mapX = (i) => padL + (i / Math.max(vals.length - 1, 1)) * (W - padL - padR);
+    const mapY = (v) => padT + ((maxV - v) / span) * (H - padT - padB);
+    const zeroY = mapY(0);
 
-    const xOf = (i) => padL + (i / Math.max(1, pts.length - 1)) * (W - padL - padR);
-    const yOf = (v) => padT + ((maxV - v) / range) * (H - padT - padB);
+    const d = vals.map((v, i) => (i === 0 ? 'M' : 'L') + mapX(i).toFixed(1) + ',' + mapY(v).toFixed(1)).join(' ');
+    const area = d + ' L' + mapX(vals.length - 1).toFixed(1) + ',' + zeroY.toFixed(1) + ' L' + mapX(0).toFixed(1) + ',' + zeroY.toFixed(1) + ' Z';
 
-    const zeroY = yOf(0);
-    const pathD = pts.map((v, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
-    const peakIdx = analysis.peakIdx >= 0 ? analysis.peakIdx + 1 : 0;
-    const peakX = xOf(peakIdx);
-    const peakY = yOf(pts[peakIdx]);
+    const peakVal = analysis.peakCum || 0;
+    const peakIdx = (analysis.peakIdx >= 0 ? analysis.peakIdx + 1 : 0);
+    const endVal = vals[vals.length - 1];
+    const stroke = endVal >= 0 ? '#22C55E' : '#EF4444';
+    const fill = endVal >= 0 ? 'rgba(34,197,94,0.14)' : 'rgba(239,68,68,0.14)';
 
-    curveSvg.innerHTML = `
-      <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="rgba(255,255,255,0.18)" stroke-dasharray="4 4" />
-      <text x="6" y="${(zeroY + 4).toFixed(1)}" fill="#8A91A3" font-family="JetBrains Mono" font-size="10">₹0</text>
-      <text x="6" y="${padT + 4}" fill="#8A91A3" font-family="JetBrains Mono" font-size="10">${Engine.formatInr(maxV)}</text>
-      <text x="6" y="${H - padB}" fill="#8A91A3" font-family="JetBrains Mono" font-size="10">${Engine.formatInr(minV)}</text>
-      <path d="${pathD}" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-      <circle cx="${peakX.toFixed(1)}" cy="${peakY.toFixed(1)}" r="4.5" fill="#D4A853" stroke="#090A0D" stroke-width="1.5" />
-      <text x="${Math.min(W - 140, peakX + 8).toFixed(1)}" y="${Math.max(14, peakY - 6).toFixed(1)}" fill="#D4A853" font-family="JetBrains Mono" font-size="10">Peak</text>
-    `;
+    curveSvg.innerHTML = [
+      '<line x1="' + padL + '" y1="' + zeroY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + zeroY.toFixed(1) + '" stroke="rgba(255,255,255,0.16)" stroke-dasharray="4 4" />',
+      '<path d="' + area + '" fill="' + fill + '" />',
+      '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linejoin="round" />',
+      peakVal > 0 ? '<circle cx="' + mapX(peakIdx).toFixed(1) + '" cy="' + mapY(peakVal).toFixed(1) + '" r="4" fill="#D4A853" />' : '',
+      peakVal > 0 ? '<text x="' + Math.min(Math.max(mapX(peakIdx), 75), W - 75).toFixed(1) + '" y="' + Math.max(mapY(peakVal) - 8, 13).toFixed(1) + '" text-anchor="middle" fill="#D4A853" font-size="10.5" font-family="JetBrains Mono">Peak ' + E.formatInr(peakVal, true) + '</text>' : '',
+      '<circle cx="' + mapX(vals.length - 1).toFixed(1) + '" cy="' + mapY(endVal).toFixed(1) + '" r="4" fill="' + stroke + '" />',
+      '<text x="' + (W - padR) + '" y="' + (H - 5) + '" text-anchor="end" fill="#9CA3B3" font-size="10.5" font-family="JetBrains Mono">Close: ' + E.formatInr(endVal, true) + '</text>',
+    ].join('');
   }
 
   function renderAnalysisAndReplay() {
-    if (!currentTrades.length) return;
-    currentAnalysis = Engine.analyzeTrades(currentTrades);
+    if (!currentAnalysis) return;
+    const a = currentAnalysis;
+    const net = a.summary ? a.summary.net : a.endingCum;
+    const gb = a.sumDailyGiveback || 0;
+    const count = (a.summary && (a.summary.trades ?? a.summary.n ?? a.summary.count)) || currentTrades.length;
 
     if (kpiNet) {
-      kpiNet.textContent = Engine.formatInr(currentAnalysis.summary.net, true);
-      kpiNet.className = 'kpi-val num ' + (currentAnalysis.summary.net < 0 ? 'neg' : 'pos');
+      kpiNet.textContent = E.formatInr(net, true);
+      kpiNet.className = 'kpi-val num ' + (net >= 0 ? 'pos' : 'neg');
     }
     if (kpiGiveback) {
-      kpiGiveback.textContent = Engine.formatInr(-Math.abs(currentAnalysis.sumDailyGiveback));
+      kpiGiveback.textContent = gb < 0 ? E.formatInr(gb, false) : (gb > 0 ? '-' + E.formatInr(gb, false) : '₹0');
+      kpiGiveback.className = 'kpi-val num ' + (gb !== 0 ? 'neg' : 'pos');
     }
     if (kpiTrades) {
-      kpiTrades.textContent = String(currentAnalysis.summary.trades);
+      kpiTrades.textContent = String(count || 0);
     }
 
-    renderCurveSvg(currentAnalysis);
+    renderCurveSvg(a);
 
-    // Hourly breakdown
     if (hourBars) {
-      hourBars.innerHTML = currentAnalysis.hours
-        .map((h) => `
-          <div class="hour-chip ${h.net < 0 ? 'neg' : ''}">
-            <span class="hr-t">${h.hour}</span>
-            <span class="hr-v">${Engine.formatInr(h.net, true)}</span>
-          </div>
-        `)
-        .join('');
+      const hours = (a.hours || []).filter((h) => h.count > 0 || h.net !== 0);
+      const maxAbs = Math.max(...hours.map((h) => Math.abs(h.net)), 1);
+      hourBars.innerHTML = hours.map((h) => {
+        const w = Math.max(Math.round((Math.abs(h.net) / maxAbs) * 100), 4);
+        const cls = h.net >= 0 ? 'pos' : 'neg';
+        return '<div class="hour-row">'
+          + '<span>' + h.hour + ' IST</span>'
+          + '<div class="hour-track"><div class="hour-fill ' + cls + '" style="width:' + w + '%"></div></div>'
+          + '<span style="text-align:right;color:' + (h.net >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + E.formatInr(h.net, true) + '</span>'
+          + '</div>';
+      }).join('');
     }
 
-    // Leak rows (strictly losses attributed to habits — no positive outcome claims)
     if (leakRows) {
-      const maxLoss = Math.max(1, ...currentAnalysis.leaks.map((l) => Math.abs(l.lossAmount)));
-      leakRows.innerHTML = currentAnalysis.leaks
-        .map((l, idx) => {
-          const widthPct = Math.min(100, Math.max(6, Math.round((Math.abs(l.lossAmount) / maxLoss) * 100)));
-          const amtText = l.lossAmount < 0 ? Engine.formatInr(l.lossAmount) : '₹0';
-          return `
-            <div class="leak-row">
-              <div class="leak-top">
-                <span class="leak-name">${idx + 1}. ${l.label}</span>
-                <span class="leak-amt">${amtText}</span>
-              </div>
-              <div class="leak-desc">${l.trades} trades flagged · ${l.description}</div>
-              <div class="leak-bar-track"><div class="leak-bar-fill" style="width:${widthPct}%;"></div></div>
-            </div>
-          `;
-        })
-        .join('');
+      const leaks = a.leaks || [];
+      leakRows.innerHTML = leaks.map((r) => {
+        const isLoss = r.lossAmount < 0;
+        const amtText = isLoss ? E.formatInr(r.lossAmount, false) : '₹0';
+        return '<div class="leak-row">'
+          + '<div><div class="leak-row-name">' + r.label + '</div><div class="leak-row-sub">' + r.trades + ' trades flagged · ' + r.description + '</div></div>'
+          + '<div class="leak-row-amt' + (isLoss ? '' : ' muted') + '">' + amtText + '</div>'
+          + '</div>';
+      }).join('');
     }
 
     updateReplay();
   }
 
   function updateReplay() {
-    if (!currentTrades.length || !currentAnalysis) return;
-    currentReplay = Engine.replayRules(currentTrades, {
-      dailyStopInr: Number(ruleDailyStop?.value || 0),
-      maxTradesPerDay: Number(ruleMaxTrades?.value || 0),
-      cooldownMinutes: Number(ruleCooldown?.value || 0),
-    });
-
-    if (replayVerdict) {
-      replayVerdict.innerHTML = `
-        <strong>${Engine.formatInr(currentReplay.lossFromBlockedInr)}</strong> of loss came from
-        <strong>${currentReplay.blockedCount}</strong> trade(s) your rules would have blocked ·
-        Rule-kept rate: <strong>${currentReplay.ruleKeptPct}%</strong>.
-      `;
+    if (!currentTrades.length) return;
+    const rules = {
+      dailyStopInr: Math.max(0, Number(ruleDailyStop?.value) || 0),
+      maxTradesPerDay: Math.max(1, Number(ruleMaxTrades?.value) || 4),
+      cooldownMinutes: Math.max(0, Number(ruleCooldown?.value) || 0),
+    };
+    currentReplay = E.replayRules(currentTrades, rules);
+    if (replayVerdict && currentReplay) {
+      replayVerdict.innerHTML =
+        '<strong>Historical Replay (On Your Loaded Data):</strong> '
+        + '<span class="mono" style="color:var(--brass);">' + E.formatInr(currentReplay.lossFromBlockedInr, false) + '</span> of loss came from '
+        + '<span class="mono">' + currentReplay.blockedCount + '</span> trade(s) your rules would have blocked · '
+        + 'Rule-kept rate: <span class="mono" style="color:var(--brass);">' + currentReplay.ruleKeptPct + '%</span>. '
+        + '<span style="color:var(--text-light-dim);">Illustrative historical replay only — not a prediction or return guarantee.</span>';
     }
-
-    if (receiptWrap && receiptWrap.classList.contains('show') && receiptCanvas) {
-      Engine.renderDisciplineReceipt(receiptCanvas, currentAnalysis, currentReplay);
+    if (receiptWrap && receiptWrap.classList.contains('open') && receiptCanvas) {
+      E.renderDisciplineReceipt(receiptCanvas, currentAnalysis, currentReplay);
     }
   }
 
   function loadCsvText(csvText, sourceLabel) {
     showErr('');
-    const parsed = Engine.parseCsvText(csvText);
-    currentParsed = parsed;
-    if (!parsed.headers.length || !parsed.rows.length) {
-      showErr('Could not read rows from that CSV file. Check that it has a header row and comma-separated values.');
-      return;
+    try {
+      const parsed = E.parseCsvText(csvText);
+      if (!parsed || !parsed.rows || !parsed.rows.length) {
+        showErr('No data rows found in this CSV. Check that the file is a valid broker tradebook export.');
+        return;
+      }
+      currentParsed = parsed;
+      if (sourcePill) sourcePill.textContent = sourceLabel;
+      populateMapper(parsed.headers, parsed.rawHeaders || parsed.headers);
+
+      const presetKey = E.detectPreset(parsed.headers);
+      const preset = presetKey ? E.BROKER_PRESETS[presetKey] : null;
+      let trades = [];
+      if (preset && preset.kind === 'round_trip') {
+        trades = E.buildTradesFromRoundTrips(parsed.rows, preset.columns);
+      } else if (preset) {
+        trades = E.buildTradesFromFills(parsed.rows, preset.columns);
+      }
+
+      if (!trades.length) {
+        if (toggleMapperBtn) toggleMapperBtn.style.display = 'inline-flex';
+        if (mapperBox) mapperBox.classList.add('open');
+        showErr('Could not auto-detect your broker columns. Use the manual Column Mapper below — everything still stays on your device.');
+        return;
+      }
+
+      if (toggleMapperBtn) toggleMapperBtn.style.display = 'inline-flex';
+      if (mapperBox) mapperBox.classList.remove('open');
+      currentTrades = trades;
+      currentAnalysis = E.analyzeTrades(trades);
+      renderAnalysisAndReplay();
+    } catch (err) {
+      showErr('Could not parse this CSV locally: ' + (err && err.message ? err.message : String(err)));
     }
-
-    populateMapper(parsed.headers, parsed.rawHeaders);
-    if (toggleMapperBtn) toggleMapperBtn.style.display = 'inline-flex';
-
-    const presetKey = Engine.detectPreset(parsed.headers);
-    if (!presetKey) {
-      if (mapperBox) mapperBox.classList.add('show');
-      showErr('Could not auto-detect the broker format. Select your columns below and click "Apply Mapping & Analyse".');
-      return;
-    }
-
-    const preset = Engine.BROKER_PRESETS[presetKey];
-    const trades =
-      preset.kind === 'round_trip'
-        ? Engine.buildTradesFromRoundTrips(parsed.rows, preset.columns)
-        : Engine.buildTradesFromFills(parsed.rows, preset.columns);
-
-    if (!trades.length) {
-      if (mapperBox) mapperBox.classList.add('show');
-      showErr(`Detected ${preset.label}, but found 0 closed round-trip trades. Adjust column mapping below if needed.`);
-      return;
-    }
-
-    if (mapperBox) mapperBox.classList.remove('show');
-    currentTrades = trades;
-    if (sourcePill) sourcePill.textContent = `On-device · ${sourceLabel || preset.label}`;
-    renderAnalysisAndReplay();
   }
 
-  // Wire buttons & drag-and-drop
   if (uploadBtn && fileInput) {
     uploadBtn.addEventListener('click', () => fileInput.click());
     fileInput.addEventListener('change', () => {
-      const f = fileInput.files && fileInput.files[0];
-      if (!f) return;
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => loadCsvText(String(reader.result || ''), f.name);
-      reader.readAsText(f);
+      reader.onload = () => loadCsvText(String(reader.result || ''), 'On-device · ' + file.name);
+      reader.readAsText(file);
     });
   }
 
@@ -423,23 +368,23 @@
     dropzone.addEventListener('drop', (e) => {
       e.preventDefault();
       dropzone.classList.remove('dragover');
-      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-      if (!f) return;
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => loadCsvText(String(reader.result || ''), f.name);
-      reader.readAsText(f);
+      reader.onload = () => loadCsvText(String(reader.result || ''), 'On-device · ' + file.name);
+      reader.readAsText(file);
     });
   }
 
   if (sampleBtn) {
     sampleBtn.addEventListener('click', () => {
-      loadCsvText(Engine.SAMPLE_ZERODHA_CSV, 'Illustrative Sample (Zerodha format)');
+      loadCsvText(E.SAMPLE_ZERODHA_CSV, 'On-device · Illustrative Sample');
     });
   }
 
   if (toggleMapperBtn && mapperBox) {
     toggleMapperBtn.addEventListener('click', () => {
-      mapperBox.classList.toggle('show');
+      mapperBox.classList.toggle('open');
     });
   }
 
@@ -448,38 +393,28 @@
       if (!currentParsed) return;
       showErr('');
       const kind = document.getElementById('mapKind')?.value || 'fills';
-      const val = (id) => {
-        const v = document.getElementById(id)?.value;
-        return v ? [v] : [];
+      const arr = (id) => { const v = document.getElementById(id)?.value; return v ? [v] : []; };
+      const map = {
+        symbol: arr('mapSymbol'),
+        side: arr('mapSide'),
+        qty: arr('mapQty'),
+        price: arr('mapPriceOrPnl'),
+        gross: arr('mapPriceOrPnl'),
+        time: arr('mapTime'),
+        open_time: arr('mapTime'),
+        close_time: arr('mapCloseTime'),
+        commission: arr('mapCharges'),
       };
-      let trades = [];
-      if (kind === 'round_trip') {
-        trades = Engine.buildTradesFromRoundTrips(currentParsed.rows, {
-          symbol: val('mapSymbol'),
-          side: val('mapSide'),
-          qty: val('mapQty'),
-          gross: val('mapPriceOrPnl'),
-          open_time: val('mapTime'),
-          close_time: val('mapCloseTime'),
-          commission: val('mapCharges'),
-        });
-      } else {
-        trades = Engine.buildTradesFromFills(currentParsed.rows, {
-          symbol: val('mapSymbol'),
-          side: val('mapSide'),
-          qty: val('mapQty'),
-          price: val('mapPriceOrPnl'),
-          time: val('mapTime'),
-          commission: val('mapCharges'),
-        });
-      }
+      const trades = kind === 'roundtrips'
+        ? E.buildTradesFromRoundTrips(currentParsed.rows, map)
+        : E.buildTradesFromFills(currentParsed.rows, map);
       if (!trades.length) {
-        showErr('No closed round-trip trades matched that mapping. Verify timestamp, side, quantity, and price/P&L columns.');
+        showErr('No valid trades matched that mapping. Double-check Symbol, Quantity, Price/P&L, and Timestamp columns.');
         return;
       }
       currentTrades = trades;
-      if (mapperBox) mapperBox.classList.remove('show');
-      if (sourcePill) sourcePill.textContent = 'On-device · Custom CSV Mapping';
+      currentAnalysis = E.analyzeTrades(trades);
+      if (mapperBox) mapperBox.classList.remove('open');
       renderAnalysisAndReplay();
     });
   }
@@ -490,28 +425,26 @@
 
   if (previewReceiptBtn && receiptWrap && receiptCanvas) {
     previewReceiptBtn.addEventListener('click', () => {
-      if (!currentAnalysis || !currentReplay) return;
-      const open = receiptWrap.classList.toggle('show');
+      if (!currentAnalysis) return;
+      const open = receiptWrap.classList.toggle('open');
+      previewReceiptBtn.textContent = open ? 'Hide Mudra Receipt' : 'Preview Mudra Receipt';
       if (open) {
-        Engine.renderDisciplineReceipt(receiptCanvas, currentAnalysis, currentReplay);
+        E.renderDisciplineReceipt(receiptCanvas, currentAnalysis, currentReplay);
       }
     });
   }
 
   if (downloadReceiptBtn && receiptCanvas) {
     downloadReceiptBtn.addEventListener('click', () => {
-      if (!currentAnalysis || !currentReplay) return;
-      Engine.renderDisciplineReceipt(receiptCanvas, currentAnalysis, currentReplay);
-      const url = receiptCanvas.toDataURL('image/png');
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'kysmac-discipline-receipt.png';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      if (!currentAnalysis) return;
+      E.renderDisciplineReceipt(receiptCanvas, currentAnalysis, currentReplay);
+      const link = document.createElement('a');
+      link.download = 'kysmac-mudra-receipt.png';
+      link.href = receiptCanvas.toDataURL('image/png');
+      link.click();
     });
   }
 
-  // Auto-load the bundled illustrative sample on page load so the interactive Leak Report is immediately live
-  loadCsvText(Engine.SAMPLE_ZERODHA_CSV, 'Illustrative Sample (Zerodha format)');
+  // Initialise default sample on load
+  loadCsvText(E.SAMPLE_ZERODHA_CSV, 'On-device · Illustrative Sample');
 })();

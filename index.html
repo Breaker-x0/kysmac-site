@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kysmac — Keep the rules you set for your money</title>
-  <meta name="description" content="Kysmac Technologies builds capital discipline software for Indian F&O and equity traders. Free on-device Leak Report and session-adaptive Kysmac Guard. Not SEBI-registered." />
+  <title>Kysmac — Your best self with money</title>
+  <meta name="description" content="Kysmac learns Arjuna from your calmest trades and decisions, guards you from bursts with Kavach, maps your edge with Drishti, and turns broken rules into stored wealth with Kallanai. Facts only, across F&O, options, stocks, ETFs, mutual funds, and bonds. Not SEBI-registered." />
   <!-- TODO: switch canonical, og:url, and og:image to https://kysmac.com/ when domain is pointed -->
   <link rel="canonical" href="https://breaker-x0.github.io/kysmac-site/" />
-  <meta property="og:title" content="Kysmac — Keep the rules you set for your money" />
-  <meta property="og:description" content="Run a free on-device Leak Report from your broker tradebook CSV in rupees, and explore session-adaptive risk protection built for Indian market hours." />
+  <meta property="og:title" content="Kysmac — Your best self with money" />
+  <meta property="og:description" content="You're not competing with the market. You're competing with your worst self. Run a free on-device Drishti Leak Report in rupees and meet your Arjuna." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://breaker-x0.github.io/kysmac-site/" />
   <meta property="og:image" content="https://breaker-x0.github.io/kysmac-site/og-image.png" />
@@ -17,7 +17,7 @@
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -38,16 +38,20 @@
         <span class="brand-wordmark">KYSMAC</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#leak-report">Leak Report</a>
-        <a href="#onboarding">How It Works</a>
-        <a href="#guard">Guard</a>
-        <a href="#algo-rules">SEBI Algo Rules</a>
+        <a href="#drishti-report">Drishti</a>
+        <a href="#arjuna">Arjuna</a>
+        <a href="#kallanai">Kallanai</a>
+        <a href="#mudra">Mudra</a>
+        <a href="#edge-engine">Edge Engine</a>
+        <a href="#manifesto">Facts, Not Tips</a>
         <a href="#security">Security</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
-        <a href="#leak-report" class="btn btn-primary btn-sm">Get your free Leak Report</a>
+        <a href="#drishti-report" class="btn btn-primary btn-sm nav-cta-desktop">
+          <span>Get your free Drishti report</span>
+        </a>
         <button id="menuBtn" class="menu-btn" aria-label="Toggle Menu" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -58,282 +62,59 @@
       </div>
     </div>
     <div id="mobileDrawer" class="mobile-drawer">
-      <a href="#leak-report">Leak Report</a>
-      <a href="#onboarding">How It Works</a>
-      <a href="#guard">Kysmac Guard</a>
+      <a href="#drishti-report">Drishti (Leak Report)</a>
+      <a href="#arjuna">Meet your Arjuna</a>
+      <a href="#kallanai">Kallanai (Coming Soon)</a>
+      <a href="#mudra">Mudra Score</a>
+      <a href="#edge-engine">The Edge Engine</a>
+      <a href="#manifesto">Facts, Not Tips</a>
       <a href="#algo-rules">SEBI Algo Rules</a>
-      <a href="#security">Your Account Stays Yours</a>
+      <a href="#security">Security</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a href="#leak-report" style="color: var(--brass); font-weight: 700;">Get your free Leak Report →</a>
+      <a href="#drishti-report" style="color: var(--brass); font-weight: 700;">Get your free Drishti report →</a>
     </div>
   </header>
 
   <main id="main-content">
     <!-- Hero -->
     <section class="hero">
-      <div class="hero-bg-grid" aria-hidden="true"></div>
-      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container">
-        <div class="hero-content">
-          <div class="hero-pill">
-            <span class="eyebrow-dot"></span>
-            CAPITAL DISCIPLINE · INDIA
-          </div>
-          <h1>Keep the rules you set for your <span class="accent">money</span>.</h1>
-          <p class="hero-sub">
-            Kysmac analyses your Indian broker tradebook CSV locally on your own device to show where rupees leak across trading habits — and is building session-adaptive Kysmac Guard to help enforce the stop-loss, trailing, and cooldown limits you configure.
+        <div class="hero-inner">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>KYSMAC · YOUR BEST SELF WITH MONEY · INDIA</div>
+          <div class="tamil-line" lang="ta">உங்கள் சிறந்த வடிவம் · உங்கள் விதிகள் · உங்கள் பணம்</div>
+          <h1>You're not competing with the market. You're competing with your <span class="accent">worst self</span>.</h1>
+          <p class="hero-lead">
+            Kysmac learns <strong>Arjuna</strong> — an AI model of you on your calmest, sharpest days — shows live when today's you drifts from it, guards your bursts with <strong>Kavach</strong>, and turns broken rules into stored wealth with <strong>Kallanai</strong>. Facts from your own ledger across options, F&amp;O, stocks, ETFs, mutual funds, and bonds. Never tips.
           </p>
           <div class="hero-ctas">
-            <a href="#leak-report" class="btn btn-primary btn-lg">Get your free Leak Report</a>
-            <a href="#guard" class="btn btn-ghost btn-lg">Explore Kysmac Guard</a>
+            <a href="#drishti-report" class="btn btn-primary btn-lg">
+              <span>Get your free Drishti report</span>
+              <span class="btn-sub">(Leak Report · 100% On-Device)</span>
+            </a>
+            <a href="#arjuna" class="btn btn-ghost btn-lg btn-inline">
+              <span>See your Arjuna (sample)</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
-          <div class="hero-trust">
-            <span>Not SEBI-registered</span>
-            <span>No tips or trade signals</span>
-            <span>100% on-device CSV analysis</span>
-            <span>Udyam: UDYAM-TN-13-0045431</span>
-          </div>
-        </div>
 
-        <!-- Flagship Interactive Product Showcase -->
-        <div id="leak-report" class="showcase-wrap">
-          <div class="showcase" role="region" aria-label="Kysmac on-device Leak Report and Guard preview">
-            <div class="showcase-bar">
-              <div class="showcase-dots" aria-hidden="true">
-                <i></i><i></i><i></i>
+          <div class="hero-facts-bar">
+            <div class="hero-fact">
+              <div class="hero-fact-num">9 in 10 (93%)</div>
+              <div class="hero-fact-desc">
+                Individual Indian F&amp;O traders lost money over FY22–FY24 (<a class="inline-link" href="https://www.sebi.gov.in/sebi_data/attachdocs/sep-2024/1727086965496.pdf" target="_blank" rel="noopener noreferrer">SEBI Sep 2024 study, PDF</a>); SEBI's FY25 update confirmed 91.1% still incurred net losses.
               </div>
-              <div class="showcase-tabs" role="tablist" aria-label="Product views">
-                <button id="tab-leak" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-leak" tabindex="0" data-tab-target="leak">Leak Report</button>
-                <button id="tab-guard" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-guard" tabindex="-1" data-tab-target="guard">Guard Engine</button>
-                <button id="tab-rules" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-rules" tabindex="-1" data-tab-target="rules">White-Box Rules</button>
-              </div>
-              <div id="showcaseBadge" class="sample-badge">Illustrative: if your daily stop had been enforced</div>
             </div>
-
-            <div class="showcase-body">
-              <!-- Tab 1: Interactive On-Device Leak Report -->
-              <div id="panel-leak" class="tab-panel active" role="tabpanel" aria-labelledby="tab-leak" data-tab-panel="leak">
-                <!-- CSV Drop / Sample Bar -->
-                <div id="csvDropzone" class="leak-tool-bar">
-                  <div class="leak-tool-info">
-                    <div class="leak-tool-title">Run your free Leak Report in ₹ — nothing uploaded</div>
-                    <div class="leak-tool-sub">Drop a tradebook CSV from Zerodha, Upstox, Kotak Neo, or any generic broker CSV. Processed locally in your browser.</div>
-                  </div>
-                  <div class="leak-tool-actions">
-                    <input id="csvFileInput" type="file" accept=".csv,text/csv" style="display:none;" aria-label="Upload broker tradebook CSV" />
-                    <button type="button" id="uploadCsvBtn" class="btn btn-primary btn-sm">Choose CSV File</button>
-                    <button type="button" id="trySampleBtn" class="btn btn-ghost btn-sm">Try with sample data</button>
-                    <button type="button" id="toggleMapperBtn" class="btn btn-ghost btn-sm" style="display:none;">Map Columns</button>
-                    <span id="leakSourcePill" class="leak-status-pill">On-device · Illustrative Sample</span>
-                  </div>
-                </div>
-
-                <div id="leakError" class="leak-err" role="alert"></div>
-
-                <!-- Manual Column Mapping Fallback -->
-                <div id="columnMapper" class="mapper-box" aria-label="Manual CSV column mapping">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <strong style="font-size:13.5px;color:var(--text-light);">Manual Column Mapping</strong>
-                    <span style="font-size:12px;color:var(--text-light-dim);">Match your CSV headers if auto-detection missed a column.</span>
-                  </div>
-                  <div class="mapper-grid">
-                    <label>Format
-                      <select id="mapKind">
-                        <option value="fills">Broker Fills (Buy/Sell rows)</option>
-                        <option value="round_trip">Round-Trip (Open/Close + P&amp;L)</option>
-                      </select>
-                    </label>
-                    <label>Symbol
-                      <select id="mapSymbol"></select>
-                    </label>
-                    <label>Side (Buy/Sell)
-                      <select id="mapSide"></select>
-                    </label>
-                    <label>Quantity
-                      <select id="mapQty"></select>
-                    </label>
-                    <label>Price (Fills) / P&amp;L (Round-Trip)
-                      <select id="mapPriceOrPnl"></select>
-                    </label>
-                    <label>Timestamp / Open Time
-                      <select id="mapTime"></select>
-                    </label>
-                    <label>Close Time (Optional)
-                      <select id="mapCloseTime"></select>
-                    </label>
-                    <label>Charges / Brokerage (Optional)
-                      <select id="mapCharges"></select>
-                    </label>
-                  </div>
-                  <button type="button" id="applyMapBtn" class="btn btn-primary btn-sm">Apply Mapping &amp; Analyse</button>
-                </div>
-
-                <!-- Report Output Grid -->
-                <div class="report-grid">
-                  <div class="chart-card">
-                    <div class="kpi-strip">
-                      <div class="kpi-box">
-                        <div class="kpi-label">Actual Net P&amp;L</div>
-                        <div id="kpiNet" class="kpi-val neg num">-₹32,874</div>
-                      </div>
-                      <div class="kpi-box">
-                        <div class="kpi-label">Giveback After Peak</div>
-                        <div id="kpiGiveback" class="kpi-val neg num">-₹49,924</div>
-                      </div>
-                      <div class="kpi-box">
-                        <div class="kpi-label">Trades Reviewed</div>
-                        <div id="kpiTrades" class="kpi-val brass num">12</div>
-                      </div>
-                    </div>
-
-                    <div class="chart-legend">
-                      <span class="legend-item"><span class="leg-line" style="background:#EF4444;"></span>Actual Cumulative Net P&amp;L (₹)</span>
-                      <span class="legend-item"><span class="leg-line" style="background:#D4A853;"></span>Intraday Peak Marker (Illustrative)</span>
-                    </div>
-
-                    <!-- Dynamic SVG Equity Curve (actual net curve only — no positive outcome claim) -->
-                    <svg id="leakCurveSvg" viewBox="0 0 640 210" width="100%" aria-label="Actual cumulative net P&amp;L curve in rupees"></svg>
-
-                    <div style="margin-top:12px;">
-                      <div class="kpi-label" style="margin-bottom:6px;">Time-of-Day Breakdown (IST, Net ₹)</div>
-                      <div id="hourBars" class="hour-bars"></div>
-                    </div>
-                  </div>
-
-                  <div class="leaks-card">
-                    <h3 style="font-size:16px;margin-bottom:4px;">Losses Attributed to Habits (₹)</h3>
-                    <p style="font-size:12px;color:var(--text-light-dim);margin:0 0 12px;">Habits can overlap on the same trade, so categories are shown individually and never summed.</p>
-                    <div id="leakRows"></div>
-                  </div>
-                </div>
-
-                <!-- Interactive Rule Replay + Anonymised Discipline Receipt -->
-                <div class="replay-panel">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-                    <div>
-                      <strong style="font-size:14.5px;color:var(--text-light);">Replay Your Own Rules Over This History</strong>
-                      <div style="font-size:12.5px;color:var(--text-light-muted);">Limits derived from the rules and history you provide — you confirm every value.</div>
-                    </div>
-                    <span class="sample-badge">Illustrative: if your daily stop had been enforced</span>
-                  </div>
-
-                  <div class="replay-controls">
-                    <div class="replay-field">
-                      <label for="ruleDailyStop">Daily Stop Limit (₹)</label>
-                      <input id="ruleDailyStop" type="number" min="0" step="500" value="8000" />
-                    </div>
-                    <div class="replay-field">
-                      <label for="ruleMaxTrades">Max Trades / Day</label>
-                      <input id="ruleMaxTrades" type="number" min="1" step="1" value="4" />
-                    </div>
-                    <div class="replay-field">
-                      <label for="ruleCooldown">Post-Loss Cooldown (min)</label>
-                      <input id="ruleCooldown" type="number" min="0" step="5" value="15" />
-                    </div>
-                  </div>
-
-                  <div class="replay-summary">
-                    <div id="replayVerdict" class="replay-verdict">
-                      <strong>₹37,420</strong> of loss came from <strong>6</strong> trades your rules would have blocked · Rule-kept rate: <strong>50%</strong>.
-                    </div>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                      <button type="button" id="previewReceiptBtn" class="btn btn-ghost btn-sm">Preview Discipline Receipt</button>
-                      <button type="button" id="downloadReceiptBtn" class="btn btn-primary btn-sm">Download Anonymised PNG</button>
-                    </div>
-                  </div>
-
-                  <div id="receiptPreviewWrap" class="receipt-preview-wrap">
-                    <p style="font-size:12px;color:var(--text-light-dim);margin:0 0 10px;">
-                      Anonymised Discipline Receipt — contains no instrument names and no P&amp;L totals (rule-kept % and leak categories only).
-                    </p>
-                    <canvas id="receiptCanvas" width="760" height="920"></canvas>
-                  </div>
-                </div>
+            <div class="hero-fact">
+              <div class="hero-fact-num">100% On-Device</div>
+              <div class="hero-fact-desc">
+                Your Drishti Leak Report parses your broker tradebook CSV right in your browser. Zero upload, zero login required.
               </div>
-
-              <!-- Tab 2: Guard Engine -->
-              <div id="panel-guard" class="tab-panel" role="tabpanel" aria-labelledby="tab-guard" data-tab-panel="guard">
-                <div class="guard-grid">
-                  <div class="chart-card">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                      <h3 style="font-size:16px;">Active Trader Ruleset (Illustrative)</h3>
-                      <span class="status-chip">ALERT / ONE-TAP</span>
-                    </div>
-                    <div class="rule-item">
-                      <div>
-                        <div class="rule-title">Auto Stop-Loss &amp; Smart Trailing</div>
-                        <div class="rule-sub">Session-adaptive ATR buffer · Nifty &amp; Bank Nifty Options</div>
-                      </div>
-                      <span class="status-chip">ACTIVE</span>
-                    </div>
-                    <div class="rule-item">
-                      <div>
-                        <div class="rule-title">Daily Max Loss Cap</div>
-                        <div class="rule-sub">Triggers alert &amp; protective exit workflow at ₹12,000 net realized + MTM</div>
-                      </div>
-                      <span class="status-chip brass">₹12,000</span>
-                    </div>
-                    <div class="rule-item">
-                      <div>
-                        <div class="rule-title">Lot &amp; Exposure Cap</div>
-                        <div class="rule-sub">Max 4 lots per leg · Alerts on size jumps &amp; prepares protective exit</div>
-                      </div>
-                      <span class="status-chip">4 LOTS MAX</span>
-                    </div>
-                    <div class="rule-item">
-                      <div>
-                        <div class="rule-title">Post-Loss Cooldown</div>
-                        <div class="rule-sub">20-minute cooldown alert after 2 consecutive losing trades</div>
-                      </div>
-                      <span class="status-chip">20 MIN</span>
-                    </div>
-                  </div>
-
-                  <div class="leaks-card">
-                    <h3 style="font-size:16px;margin-bottom:4px;">Illustrative Activity Log</h3>
-                    <p style="font-size:12px;color:var(--text-light-dim);margin:0;">Every rule check and protective action recorded in your user-accessible audit trail.</p>
-                    <div class="log-feed">
-                      <div class="log-entry">
-                        <span class="log-time">09:24:11 IST</span>
-                        <strong>Protective SL prepared</strong> on NIFTY 24500 CE (2 lots) · Opening volatility buffer 1.8× ATR.
-                      </div>
-                      <div class="log-entry">
-                        <span class="log-time">10:41:03 IST</span>
-                        <strong>Trail level updated</strong> SL raised to breakeven following morning session volatility shift.
-                      </div>
-                      <div class="log-entry">
-                        <span class="log-time">12:08:52 IST</span>
-                        <strong>No-Trade Window alert</strong> (11:30–13:30 IST). Mid-day chop reminder active.
-                      </div>
-                      <div class="log-entry">
-                        <span class="log-time">14:46:19 IST</span>
-                        <strong>Cooldown alert triggered</strong> after 2 consecutive losses on BANKNIFTY expiry leg.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Tab 3: White-Box Rules -->
-              <div id="panel-rules" class="tab-panel" role="tabpanel" aria-labelledby="tab-rules" data-tab-panel="rules">
-                <div class="proof-grid">
-                  <div class="proof-card">
-                    <div class="kpi-label">Published Rule Logic</div>
-                    <div class="proof-big num" style="font-size:28px;">White-Box</div>
-                    <p style="font-size:13px;color:var(--text-light-muted);margin:0;">Every ATR multiplier, session window, and cooldown rule is visible and editable by you. No black-box predictions.</p>
-                  </div>
-                  <div class="proof-card highlight">
-                    <div class="kpi-label" style="color:var(--brass);">Execution Mode</div>
-                    <div class="proof-big num" style="font-size:28px;color:var(--text-light);">Broker-Approved</div>
-                    <p style="font-size:13px;color:var(--text-light-muted);margin:0;">Automated protection runs strictly through exchange-empanelled broker routes; until then, alert &amp; one-tap mode applies.</p>
-                  </div>
-                  <div class="proof-card">
-                    <div class="kpi-label">Subscription Terms</div>
-                    <div class="proof-big num" style="font-size:28px;color:var(--brass);">30-Day Refund</div>
-                    <p style="font-size:13px;color:var(--text-light-muted);margin:0;">Cancel anytime. Full refund within 30 days, no questions. Leak Report stays free forever.</p>
-                  </div>
-                </div>
+            </div>
+            <div class="hero-fact">
+              <div class="hero-fact-num">Facts, Not Tips</div>
+              <div class="hero-fact-desc">
+                We never tell you what to buy or sell. Every rupee number comes from your own tradebook, CAS, or official public filings.
               </div>
             </div>
           </div>
@@ -341,319 +122,559 @@
       </div>
     </section>
 
-    <!-- The Problem / SEBI Study -->
-    <section class="section-light">
+    <!-- Founder Story -->
+    <section class="founder-strip" aria-label="Why Kysmac exists">
       <div class="container">
-        <div class="eyebrow"><span class="eyebrow-dot"></span>THE REALITY IN INDIAN F&amp;O</div>
-        <h2 class="h2">Strategies rarely break down on their own. Discipline breaks down under pressure.</h2>
-        <p class="lead">
-          Many active traders begin the session with a written stop-loss and a daily limit. Sticking to those limits becomes harder during rapid Nifty or Bank Nifty expiry moves.
-        </p>
-
-        <div class="sebi-banner">
+        <div class="founder-box">
           <div>
-            <div class="eyebrow" style="color:var(--brass);margin-bottom:10px;">SEBI STUDIES · FY22–FY24 &amp; FY25</div>
-            <h3 style="font-size:clamp(22px,3vw,30px);line-height:1.2;margin-bottom:12px;">
-              Individual F&amp;O traders lost over ₹1.8 lakh crore across FY22–FY24, and ₹1,05,603 crore in FY25.
-            </h3>
-            <p style="font-size:14.5px;color:var(--text-light-muted);margin:0;line-height:1.65;">
-              In <a class="inline-link" href="https://www.sebi.gov.in/sebi_data/attachdocs/sep-2024/1727086965496.pdf" target="_blank" rel="noopener noreferrer">SEBI's September 2024 study (PDF)</a>, 93% of individual equity F&amp;O traders incurred net losses totaling over ₹1.8 lakh crore across FY22–FY24. In <a class="inline-link" href="https://www.business-standard.com/markets/news/net-losses-of-traders-in-fo-widens-in-fy25-sebi-study-125070701221_1.html" target="_blank" rel="noopener noreferrer">SEBI's FY25 update (reported by Business Standard)</a>, over 91% lost money, with net losses widening to ₹1,05,603 crore.
+            <div class="eyebrow" style="margin-bottom:8px;"><span class="eyebrow-dot"></span>WHY WE BUILT KYSMAC</div>
+            <div class="founder-quote">Built by a trader who learned the hard way.</div>
+            <p class="founder-body">
+              SEBI's data shows more than 9 in 10 Indian F&amp;O traders lose money — not because they lack another indicator or Telegram tip, but because one tired afternoon, one revenge burst, or one panicked SIP pause erases weeks of calm judgment. We didn't need another journal to admire our mistakes after the close. We built the tool we needed: a mirror of our best self, an armour against our worst bursts, and plain rupee facts across everything we hold.
             </p>
           </div>
-          <div class="sebi-stats">
-            <div class="sebi-stat-box">
-              <div class="sebi-num num">93% / &gt;91%</div>
-              <div class="sebi-lbl">of individual Indian F&amp;O traders lost money (FY22–24 &amp; FY25 SEBI studies)</div>
+          <div class="founder-stats">
+            <div class="founder-stat-row">
+              <span>Built for</span>
+              <strong>Indian Markets (₹ · IST)</strong>
             </div>
-            <div class="sebi-stat-box">
-              <div class="sebi-num num">₹1,05,603 Cr</div>
-              <div class="sebi-lbl">net losses by individual F&amp;O traders in FY25 alone (₹1.8L Cr+ in FY22–24)</div>
+            <div class="founder-stat-row">
+              <span>Coverage</span>
+              <strong>F&amp;O · Stocks · ETFs · MF · Bonds</strong>
             </div>
-          </div>
-        </div>
-
-        <div class="cards-3">
-          <div class="light-card">
-            <div class="card-num">01 / MORNING CLARITY</div>
-            <h3>You define your limits before 9:15 AM.</h3>
-            <p>Before the bell, you decide your maximum daily loss in rupees, your lot cap, and the midday hours you prefer to avoid.</p>
-          </div>
-          <div class="light-card">
-            <div class="card-num">02 / DRAWNDOWN PRESSURE</div>
-            <h3>Manual discipline is hardest mid-session.</h3>
-            <p>Consecutive losing fills can lead to larger re-entries, skipped stop-losses, and rapid order stacking across the same expiry contract.</p>
-          </div>
-          <div class="light-card">
-            <div class="card-num">03 / FLAT SOFTWARE MODEL</div>
-            <h3>Flat software subscription, no brokerage cut.</h3>
-            <p>Kysmac builds discipline and risk-protection software on a flat subscription model — no brokerage kickbacks, no profit-sharing, and no trade signals.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3-Step Setup + UI Preview -->
-    <section id="onboarding" class="section-carbon">
-      <div class="container">
-        <div class="eyebrow"><span class="eyebrow-dot"></span>HOW IT WORKS</div>
-        <h2 class="h2">Three steps from tradebook CSV to active rules.</h2>
-        <p class="lead">
-          Start with the free on-device CSV Leak Report to see where rupees leak across habits. When Guard launches, connect through broker-approved, exchange-empanelled routes — or use alert and one-tap mode where you confirm protective orders yourself.
-        </p>
-
-        <div class="onboarding-grid">
-          <div class="step-list" role="tablist" aria-label="Setup steps">
-            <button id="step-tab-1" class="step-item active" role="tab" aria-selected="true" aria-controls="step-panel-1" tabindex="0" data-onboard-step="1">
-              <div class="step-head">
-                <span class="step-badge">01</span>
-                <h3>Choose your broker route (Planned)</h3>
-              </div>
-              <p>Authenticate on your broker's official OAuth page via broker-approved routes. Planned integrations: Zerodha, Upstox, Kotak Neo, Angel One, and Dhan.</p>
-            </button>
-
-            <button id="step-tab-2" class="step-item" role="tab" aria-selected="false" aria-controls="step-panel-2" tabindex="-1" data-onboard-step="2">
-              <div class="step-head">
-                <span class="step-badge">02</span>
-                <h3>Confirm your own rules</h3>
-              </div>
-              <p>Import limits derived from the rules and history you provide — you confirm every value: Auto Stop-Loss, Auto Take-Profit, Smart Trailing, lot cap, and daily loss ceiling in ₹.</p>
-            </button>
-
-            <button id="step-tab-3" class="step-item" role="tab" aria-selected="false" aria-controls="step-panel-3" tabindex="-1" data-onboard-step="3">
-              <div class="step-head">
-                <span class="step-badge">03</span>
-                <h3>Run Guard in your session</h3>
-              </div>
-              <p>Trade normally on your broker terminal. Guard monitors positions, sends real-time rule alerts, and places protective exit orders through approved routes or one-tap confirmation.</p>
-            </button>
-          </div>
-
-          <!-- Interactive Setup UI Preview -->
-          <div class="onboard-mock" aria-label="Illustrative setup interface preview">
-            <div class="mock-topbar">
-              <span class="mono" style="font-size:12px;color:var(--brass);">KYSMAC SETUP PREVIEW</span>
-              <span class="sample-badge">UI Preview</span>
+            <div class="founder-stat-row">
+              <span>SEBI Registration</span>
+              <strong>Not SEBI-Registered (Facts Only)</strong>
             </div>
-
-            <!-- Step 1 View -->
-            <div id="step-panel-1" role="tabpanel" aria-labelledby="step-tab-1" data-onboard-view="1">
-              <h3 style="font-size:18px;margin-bottom:6px;">Step 1 of 3 · Planned Indian Broker Integrations</h3>
-              <p style="font-size:13.5px;color:var(--text-light-muted);margin:0;">You authenticate on your broker's own page. Kysmac never sees your password.</p>
-              <div class="broker-pills">
-                <span class="broker-pill selected">Zerodha <small>Planned</small></span>
-                <span class="broker-pill">Upstox <small>Planned</small></span>
-                <span class="broker-pill">Kotak Neo <small>Planned</small></span>
-                <span class="broker-pill">Angel One <small>Planned</small></span>
-                <span class="broker-pill">Dhan <small>Planned</small></span>
-              </div>
-              <div class="rule-item">
-                <div>
-                  <div class="rule-title">Built for Protective Orders</div>
-                  <div class="rule-sub">Daily expiring OAuth token · Every action logged in your audit trail</div>
-                </div>
-                <span class="status-chip">PLANNED</span>
-              </div>
-            </div>
-
-            <!-- Step 2 View -->
-            <div id="step-panel-2" role="tabpanel" aria-labelledby="step-tab-2" data-onboard-view="2" style="display:none;">
-              <h3 style="font-size:18px;margin-bottom:6px;">Step 2 of 3 · Confirm Your Protection Rules</h3>
-              <p style="font-size:13.5px;color:var(--text-light-muted);margin:0 0 14px;">Limits derived from the rules and history you provide — you confirm every value.</p>
-              <div class="rule-item">
-                <div>
-                  <div class="rule-title">Auto Stop-Loss &amp; Smart Trailing</div>
-                  <div class="rule-sub">Session-adaptive volatility mode (NSE 09:15–15:30 IST)</div>
-                </div>
-                <span class="status-chip">ON</span>
-              </div>
-              <div class="rule-item">
-                <div>
-                  <div class="rule-title">Daily Max Loss Limit</div>
-                  <div class="rule-sub">Triggers alert &amp; protective exit once MTM + realized hits limit</div>
-                </div>
-                <span class="status-chip brass">₹10,000</span>
-              </div>
-              <div class="rule-item">
-                <div>
-                  <div class="rule-title">Post-Loss Cooldown</div>
-                  <div class="rule-sub">15-minute cooldown alert after 2 consecutive losing trades</div>
-                </div>
-                <span class="status-chip">ON</span>
-              </div>
-            </div>
-
-            <!-- Step 3 View -->
-            <div id="step-panel-3" role="tabpanel" aria-labelledby="step-tab-3" data-onboard-view="3" style="display:none;">
-              <h3 style="font-size:18px;margin-bottom:6px;">Step 3 of 3 · Guard Armed for NSE Session</h3>
-              <p style="font-size:13.5px;color:var(--text-light-muted);margin:0 0 14px;">Open your broker app and trade normally. Guard tracks your fills and logs every intervention.</p>
-              <div class="rule-item" style="border-color:rgba(34,197,94,0.35);background:rgba(34,197,94,0.06);">
-                <div>
-                  <div class="rule-title" style="color:var(--green);">Protection Engine Ready</div>
-                  <div class="rule-sub">Alert &amp; one-tap mode · Broker-empanelled automation planned</div>
-                </div>
-                <span class="status-chip">ARMED</span>
-              </div>
-              <div class="log-entry" style="margin-top:12px;">
-                <span class="log-time">09:15:00 IST</span>
-                <strong>Session Ready.</strong> Daily cap ₹10,000 · White-box rules active · One-click disconnect available anytime.
-              </div>
+            <div class="founder-stat-row">
+              <span>Data Privacy</span>
+              <strong>On-Device CSV · Zero Sale</strong>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Kysmac Guard & Session-Adaptive Volatility Engine -->
-    <section id="guard" class="section-dark">
+    <!-- Interactive Drishti Leak Report -->
+    <section id="drishti-report" class="section-dark">
       <div class="container">
-        <div class="eyebrow"><span class="eyebrow-dot"></span>KYSMAC GUARD · SESSION-ADAPTIVE PROTECTION</div>
-        <h2 class="h2">Stops and trails that adapt to Indian market sessions — not rigid fixed points.</h2>
+        <div class="eyebrow"><span class="eyebrow-dot"></span>DRISHTI · YOUR SIGHT · FREE ON-DEVICE LEAK REPORT</div>
+        <h2 class="h2">See where your rupees actually leak — before you place another trade.</h2>
+        <p class="story-line">Drishti means clear sight: looking at your own ledger without flinching, so you know exactly where your edge lives and where your bursts bleed.</p>
         <p class="lead">
-          A 15-point stop on Nifty options behaves completely differently at 9:18 AM open, 12:15 PM midday chop, and 3:05 PM expiry gamma. Kysmac Guard adjusts your trader-configured Auto Stop-Loss, Auto Take-Profit, and Smart Trailing to each session's live volatility and liquidity.
+          Drop your Zerodha, Upstox, Kotak Neo, or generic broker tradebook CSV below. Everything calculates locally inside your browser — nothing is uploaded. Start with the bundled illustrative sample if you want to inspect how it works first.
         </p>
 
-        <!-- Interactive Indian Session Timeline Visual -->
-        <div class="session-panel" aria-label="Indian market session adaptive protection timeline">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
-            <span class="mono" style="font-size:12px;color:var(--text-light-muted);">SELECT INDIAN MARKET SESSION (IST)</span>
-            <span id="sVolTag" class="sample-badge">HIGH VOLATILITY · SPIKE FILTER ON</span>
+        <div class="tool-shell">
+          <div id="csvDropzone" class="leak-tool-bar">
+            <div class="leak-tool-left">
+              <div class="leak-tool-title">Drop your broker tradebook CSV here</div>
+              <div class="leak-tool-sub">Supports Zerodha Console, Upstox, Kotak Neo &amp; custom CSV column mapping · Runs 100% locally in your browser</div>
+            </div>
+            <div class="leak-tool-actions">
+              <input id="csvFileInput" type="file" accept=".csv,text/csv" style="display:none;" aria-label="Upload broker tradebook CSV" />
+              <button type="button" id="uploadCsvBtn" class="btn btn-primary btn-sm btn-inline">Choose CSV File</button>
+              <button type="button" id="trySampleBtn" class="btn btn-ghost btn-sm btn-inline">Try with sample data</button>
+              <button type="button" id="toggleMapperBtn" class="btn btn-ghost btn-sm btn-inline" style="display:none;">Map Columns</button>
+              <span id="leakSourcePill" class="leak-status-pill">On-device · Illustrative Sample</span>
+            </div>
           </div>
 
-          <div class="session-tabs" role="tablist" aria-label="Indian market sessions">
-            <button id="stab-open" class="session-btn active" role="tab" aria-selected="true" aria-controls="session-detail-panel" tabindex="0" data-session="open">09:15 Open</button>
-            <button id="stab-morning" class="session-btn" role="tab" aria-selected="false" aria-controls="session-detail-panel" tabindex="-1" data-session="morning">09:45–11:30 Morning</button>
-            <button id="stab-midday" class="session-btn" role="tab" aria-selected="false" aria-controls="session-detail-panel" tabindex="-1" data-session="midday">11:30–13:30 Mid-Day</button>
-            <button id="stab-close" class="session-btn" role="tab" aria-selected="false" aria-controls="session-detail-panel" tabindex="-1" data-session="close">14:30–15:30 Close &amp; Expiry</button>
-            <button id="stab-mcx" class="session-btn" role="tab" aria-selected="false" aria-controls="session-detail-panel" tabindex="-1" data-session="mcx">17:00–23:30 MCX Evening</button>
+          <div id="leakError" class="leak-err" role="alert"></div>
+
+          <div id="columnMapper" class="mapper-box" aria-label="Manual CSV column mapping">
+            <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Manual CSV Column Mapper</div>
+            <div style="font-size:12px;color:var(--text-light-muted);">If your broker uses custom headers, map the columns below and re-run locally.</div>
+            <div class="mapper-grid">
+              <div class="mapper-field">
+                <label for="mapKind">Row Format</label>
+                <select id="mapKind">
+                  <option value="fills">Order Fills (Buy/Sell rows)</option>
+                  <option value="roundtrips">Round-Trip Trades (P&amp;L column)</option>
+                </select>
+              </div>
+              <div class="mapper-field"><label for="mapSymbol">Symbol</label><select id="mapSymbol"></select></div>
+              <div class="mapper-field"><label for="mapSide">Buy/Sell Side</label><select id="mapSide"></select></div>
+              <div class="mapper-field"><label for="mapQty">Quantity</label><select id="mapQty"></select></div>
+              <div class="mapper-field"><label for="mapPriceOrPnl">Price or P&amp;L (₹)</label><select id="mapPriceOrPnl"></select></div>
+              <div class="mapper-field"><label for="mapTime">Timestamp (IST)</label><select id="mapTime"></select></div>
+              <div class="mapper-field"><label for="mapCloseTime">Exit Time (optional)</label><select id="mapCloseTime"></select></div>
+              <div class="mapper-field"><label for="mapCharges">Charges (optional)</label><select id="mapCharges"></select></div>
+            </div>
+            <button type="button" id="applyMapBtn" class="btn btn-primary btn-sm btn-inline">Apply Mapping &amp; Analyse</button>
           </div>
 
-          <div id="session-detail-panel" class="session-detail-grid" role="tabpanel" aria-labelledby="stab-open">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Net Result (After Charges)</div>
+              <div id="kpiNet" class="kpi-val neg num">-₹32,874</div>
+              <div class="kpi-note">Calculated locally from loaded rows</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Intraday Giveback After Peak</div>
+              <div id="kpiGiveback" class="kpi-val neg num">-₹49,924</div>
+              <div class="kpi-note">Profit surrendered after daily high</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Matched Round-Trip Trades</div>
+              <div id="kpiTrades" class="kpi-val brass num">12</div>
+              <div class="kpi-note">Across IST market sessions</div>
+            </div>
+          </div>
+
+          <div class="leak-main-grid">
+            <div class="panel-box">
+              <div class="panel-box-title">
+                <span>Cumulative Equity Curve (₹)</span>
+                <span class="mono">IST Timeline</span>
+              </div>
+              <svg id="leakCurveSvg" class="curve-svg" viewBox="0 0 540 165" role="img" aria-label="Cumulative equity curve in rupees"></svg>
+              <div class="panel-box-title" style="margin-top:16px;margin-bottom:6px;">
+                <span>Edge Map by IST Hour</span>
+                <span>Net ₹</span>
+              </div>
+              <div id="hourBars" class="hour-bars"></div>
+            </div>
+
+            <div class="panel-box">
+              <div class="panel-box-title">
+                <span>Detected Behavioural Leaks (₹)</span>
+                <span>Facts Only</span>
+              </div>
+              <div id="leakRows"></div>
+            </div>
+          </div>
+
+          <div class="replay-box">
+            <div class="panel-box-title" style="margin-bottom:4px;">
+              <span>Historical Rule Replay (Illustrative Simulation on Your Own Data)</span>
+              <span class="badge">You set every threshold</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--text-light-muted);">
+              Adjust your own Kavach limits below to see what your historical tradebook looked like under your rules. Historical replay only — never a guarantee of future outcomes.
+            </div>
+            <div class="replay-controls">
+              <div class="rule-input-group">
+                <label for="ruleDailyStop">Daily Loss Cap (₹)</label>
+                <input id="ruleDailyStop" type="number" min="0" step="500" value="8000" />
+              </div>
+              <div class="rule-input-group">
+                <label for="ruleMaxTrades">Max Trades / Day</label>
+                <input id="ruleMaxTrades" type="number" min="1" step="1" value="4" />
+              </div>
+              <div class="rule-input-group">
+                <label for="ruleCooldown">Post-Loss Cooldown (mins)</label>
+                <input id="ruleCooldown" type="number" min="0" step="5" value="15" />
+              </div>
+            </div>
+            <div id="replayVerdict" class="replay-verdict">
+              Loading historical replay…
+            </div>
+            <div class="receipt-actions">
+              <div style="font-size:12.5px;color:var(--text-light-muted);">
+                Generate an anonymised <strong>Mudra Discipline Receipt</strong> PNG — no account IDs, no personal names.
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" id="previewReceiptBtn" class="btn btn-ghost btn-sm btn-inline">Preview Mudra Receipt</button>
+                <button type="button" id="downloadReceiptBtn" class="btn btn-primary btn-sm btn-inline">Download Anonymised PNG</button>
+              </div>
+            </div>
+            <div id="receiptPreviewWrap" class="receipt-preview-wrap">
+              <canvas id="receiptCanvas" width="760" height="920"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Trio 1: Arjuna -->
+    <section id="arjuna" class="section-carbon">
+      <div class="container">
+        <div class="product-block">
+          <div class="product-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>01 / ARJUNA · YOUR FOCUSED SELF</div>
+            <h2 class="h2">Meet your Arjuna.</h2>
+            <p class="story-line">In the Mahabharata, when asked what he saw on the tree, Arjuna saw only the bird's eye — total focus, nothing else in frame.</p>
+            <p class="lead" style="margin-bottom:16px;">
+              Arjuna is an AI model learned strictly from your own winning trades and calmest investing decisions. While you trade or manage your portfolio live, Arjuna sits beside you and shows one thing: whether today's you matches your best self — and what any drift has cost you in ₹.
+            </p>
+            <ul class="bullet-list">
+              <li>Trained solely on your own history — never copied from someone else's strategy or generic market signals.</li>
+              <li>Tracks session timing, position sizing, trade pacing, and holding discipline against your own calm baseline.</li>
+              <li>Flags drift the moment you step outside your proven zone, in plain rupees and timestamps.</li>
+            </ul>
+            <a href="#drishti-report" class="btn btn-primary btn-inline">Start with your Drishti report →</a>
+          </div>
+
+          <div class="product-mock">
+            <div class="mock-card">
+              <div class="mock-header">
+                <div>
+                  <div class="mono" style="font-size:11px;color:var(--brass);letter-spacing:0.1em;">ARJUNA LIVE DRIFT COMPARISON</div>
+                  <div style="font-weight:700;font-size:15px;">Today's You vs. Your Arjuna</div>
+                </div>
+                <span class="sample-tag">Illustrative sample data</span>
+              </div>
+
+              <div class="scenario-tabs" role="tablist" aria-label="Arjuna sample scenarios">
+                <button type="button" class="scenario-btn active" data-arjuna-scenario="expiry">Expiry Day Drift</button>
+                <button type="button" class="scenario-btn" data-arjuna-scenario="calm">Calm Morning Edge</button>
+                <button type="button" class="scenario-btn" data-arjuna-scenario="sip">MF Panic Pause</button>
+              </div>
+
+              <div class="twin-grid">
+                <div class="twin-col">
+                  <div class="twin-col-head">
+                    <span style="color:var(--text-light-muted);">Today's You</span>
+                    <span id="arjunaTodayBadge" class="badge badge-red">Drifting</span>
+                  </div>
+                  <div class="twin-metric"><span>Window</span><strong id="arjunaTodayWindow">13:45–15:10 IST</strong></div>
+                  <div class="twin-metric"><span>Sizing</span><strong id="arjunaTodaySize">4.0× calm size</strong></div>
+                  <div class="twin-metric"><span>Pacing</span><strong id="arjunaTodayPace">6 entries in 14 min</strong></div>
+                  <div class="twin-metric"><span>Action</span><strong id="arjunaTodayAction">Chasing after loss</strong></div>
+                </div>
+
+                <div class="twin-col arjuna">
+                  <div class="twin-col-head">
+                    <span style="color:var(--brass);">Your Arjuna</span>
+                    <span class="badge">Calm Baseline</span>
+                  </div>
+                  <div class="twin-metric"><span>Best Window</span><strong id="arjunaBestWindow">09:30–11:15 IST</strong></div>
+                  <div class="twin-metric"><span>Baseline Size</span><strong id="arjunaBestSize">1.0× fixed lot</strong></div>
+                  <div class="twin-metric"><span>Baseline Pace</span><strong id="arjunaBestPace">Max 2 / hour</strong></div>
+                  <div class="twin-metric"><span>Calm Habit</span><strong id="arjunaBestAction">15-min pause post-loss</strong></div>
+                </div>
+              </div>
+
+              <div class="drift-banner">
+                <div>
+                  <div class="mono" style="font-size:11px;color:var(--text-light-dim);text-transform:uppercase;">Alignment with your Arjuna</div>
+                  <div id="arjunaVerdict" style="font-size:13px;color:var(--text-light);margin-top:2px;">Historical drift in this pattern cost ₹18,400 across 9 similar sessions.</div>
+                </div>
+                <div id="arjunaAlignVal" class="mono" style="font-size:24px;font-weight:700;color:var(--red);">34%</div>
+                <div class="drift-meter-wrap">
+                  <div class="drift-meter-track">
+                    <div id="arjunaMeterFill" class="drift-meter-fill" style="width:34%;background:var(--red);"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Trio 2: Kallanai -->
+    <section id="kallanai" class="section-dark">
+      <div class="container">
+        <div class="product-block reverse">
+          <div class="product-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>02 / KALLANAI · FLOOD TO STORED WATER
+              <span class="badge" style="margin-left:6px;">Coming Soon</span>
+            </div>
+            <h2 class="h2">Mistakes become wealth.</h2>
+            <p class="story-line">Named after the 2,000-year-old Chola dam that turned Kaveri's destructive floods into stored water for generations.</p>
+            <p class="lead" style="margin-bottom:16px;">
+              You set your own rules. Each time you break one, a fixed amount you choose — say ₹500 — triggers a sweep into a long-term fund you picked yourself, through your own UPI AutoPay or SIP mandate with your own investment app or AMC. Kysmac tracks that pile compounding over time.
+            </p>
+            <ul class="bullet-list">
+              <li><strong>Kysmac never holds your money</strong> and never touches your bank or demat funds.</li>
+              <li><strong>Kysmac never picks the fund</strong> — you choose the scheme and set the mandate on your own registered platform or AMC.</li>
+              <li>Turns the sting of a broken rule into permanent long-term capital instead of a spiral.</li>
+            </ul>
+            <div class="sample-tag">Status: Coming soon · Execution via your own registered investment platform or AMC</div>
+          </div>
+
+          <div class="product-mock">
+            <div class="mock-card">
+              <div class="mock-header">
+                <div>
+                  <div class="mono" style="font-size:11px;color:var(--brass);letter-spacing:0.1em;">KALLANAI SWEEP ARCHITECTURE</div>
+                  <div style="font-weight:700;font-size:15px;">Rule Break → Stored Capital</div>
+                </div>
+                <span class="badge">Coming Soon</span>
+              </div>
+
+              <div style="font-size:12px;color:var(--text-light-muted);margin-bottom:8px;">Illustrative sweep amount you configure per broken rule:</div>
+              <div class="sweep-pills" role="group" aria-label="Illustrative sweep amount">
+                <button type="button" class="sweep-btn" data-kallanai-amt="250">₹250 / break</button>
+                <button type="button" class="sweep-btn active" data-kallanai-amt="500">₹500 / break</button>
+                <button type="button" class="sweep-btn" data-kallanai-amt="1000">₹1,000 / break</button>
+              </div>
+
+              <div class="dam-steps">
+                <div class="dam-step">
+                  <div class="dam-num">01</div>
+                  <div>
+                    <div class="dam-step-title">Your rule is broken</div>
+                    <div class="dam-step-sub">e.g. Traded during your 15-min cooldown or exceeded max trades</div>
+                  </div>
+                  <div class="dam-step-val">Logged</div>
+                </div>
+                <div class="dam-step">
+                  <div class="dam-num">02</div>
+                  <div>
+                    <div class="dam-step-title">Your own UPI AutoPay / SIP mandate</div>
+                    <div class="dam-step-sub">Executed on your own registered investment app or AMC</div>
+                  </div>
+                  <div id="kallanaiPerBreak" class="dam-step-val">₹500</div>
+                </div>
+                <div class="dam-step">
+                  <div class="dam-num">03</div>
+                  <div>
+                    <div class="dam-step-title">Long-term fund you picked yourself</div>
+                    <div class="dam-step-sub">Kysmac never selects schemes and never pools or holds money</div>
+                  </div>
+                  <div class="dam-step-val">User-Chosen</div>
+                </div>
+              </div>
+
+              <div class="reservoir-box">
+                <div>
+                  <div class="mono" style="font-size:11px;color:var(--brass);text-transform:uppercase;">Illustrative Principal Swept (at 4 breaks / mo)</div>
+                  <div style="font-size:12px;color:var(--text-light-muted);margin-top:2px;">Pure contribution arithmetic — no market return assumed or promised.</div>
+                </div>
+                <div style="text-align:right;">
+                  <div id="kallanaiAnnual" class="mono" style="font-size:24px;font-weight:700;color:var(--text-light);">₹24,000 / yr</div>
+                  <div id="kallanaiMonthly" class="mono" style="font-size:11.5px;color:var(--brass);">₹2,000 / month redirected</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Trio 3: Mudra -->
+    <section id="mudra" class="section-carbon">
+      <div class="container">
+        <div class="product-block">
+          <div class="product-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>03 / MUDRA · YOUR SEAL</div>
+            <h2 class="h2">A discipline score earned from your own ledger.</h2>
+            <p class="story-line">A Mudra is a seal of authenticity — proof of how you kept your word, not a screenshot of one lucky trade.</p>
+            <p class="lead" style="margin-bottom:16px;">
+              Mudra turns your verified rule adherence, edge consistency, and mistake trend into a clean, shareable score and an anonymised <strong>Discipline Receipt</strong>. No profit bragging, no account numbers — just verifiable discipline.
+            </p>
+            <ul class="bullet-list">
+              <li>Measures rules kept, staying inside your Arjuna window, and shrinking burst frequency over time.</li>
+              <li>Generates an anonymised PNG Discipline Receipt directly on your device today via Drishti.</li>
+              <li>Built to stand on its own as a verifiable track record of process — for yourself, your family, or future capital partners.</li>
+            </ul>
+            <a href="#drishti-report" class="btn btn-ghost btn-inline">Generate your anonymised Mudra Receipt →</a>
+          </div>
+
+          <div class="product-mock">
+            <div class="mudra-card">
+              <div class="mudra-top">
+                <div>
+                  <div class="mono" style="font-size:11px;color:var(--brass);letter-spacing:0.12em;">KYSMAC MUDRA · VERIFIED SEAL</div>
+                  <div style="font-size:18px;font-weight:700;margin-top:4px;">Discipline Score Card</div>
+                  <div style="margin-top:8px;"><span class="sample-tag">Illustrative sample data</span></div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="mudra-score-big num">784</div>
+                  <div class="mudra-score-sub">Out of 900</div>
+                </div>
+              </div>
+
+              <div class="mudra-bars">
+                <div class="mudra-bar-row">
+                  <div class="mudra-bar-head"><span>Rules Kept (Sessions)</span><strong>17 / 20 days · 85%</strong></div>
+                  <div class="mudra-bar-track"><div class="mudra-bar-fill" style="width:85%;"></div></div>
+                </div>
+                <div class="mudra-bar-row">
+                  <div class="mudra-bar-head"><span>Arjuna Edge Consistency</span><strong>82% in calm window</strong></div>
+                  <div class="mudra-bar-track"><div class="mudra-bar-fill" style="width:82%;"></div></div>
+                </div>
+                <div class="mudra-bar-row">
+                  <div class="mudra-bar-head"><span>Mistake Trend (30d)</span><strong>Bursts down 64%</strong></div>
+                  <div class="mudra-bar-track"><div class="mudra-bar-fill" style="width:76%;background:var(--green);"></div></div>
+                </div>
+              </div>
+
+              <div class="mudra-foot">
+                <span>ANONYMISED · NO ACCOUNT ID</span>
+                <span>LEDGER-VERIFIED · NOT P&amp;L</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Edge Engine Underneath -->
+    <section id="edge-engine" class="section-dark">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>THE EDGE ENGINE · FACTS ONLY</div>
+        <h2 class="h2">Four engines underneath, across every rupee you trade or invest.</h2>
+        <p class="lead">
+          One honest system across your whole financial life — whether you trade weekly NIFTY options or compound long-term SIPs and bonds.
+        </p>
+
+        <div class="asset-pills" aria-label="Supported asset classes">
+          <span class="asset-pill">Options &amp; F&amp;O</span>
+          <span class="asset-pill">Stocks</span>
+          <span class="asset-pill">ETFs</span>
+          <span class="asset-pill">Mutual Funds</span>
+          <span class="asset-pill">Bonds</span>
+        </div>
+
+        <div class="engine-grid">
+          <div class="engine-card">
+            <div class="engine-card-head">
+              <h3>Drishti</h3>
+              <span class="badge">Your Sight</span>
+            </div>
+            <div class="engine-story">Clear sight into where your edge lives and where your capital leaks.</div>
+            <p>
+              Maps your exact P&amp;L and win/loss behaviour by IST time of day, setup, direction, and position size — starting with the free on-device Drishti Leak Report you can run right now.
+            </p>
+          </div>
+
+          <div class="engine-card">
+            <div class="engine-card-head">
+              <h3>Kavach</h3>
+              <span class="badge">Your Armour</span>
+            </div>
+            <div class="engine-story">Inspired by Karna's armour — built to absorb the blows you inflict on yourself.</div>
+            <p>
+              Guards against rapid order bursts, revenge entries after a loss, sudden lot-size escalation, and giving back profit after the day's peak. Runs in alert &amp; one-tap mode today; broker-empanelled routes planned under SEBI's algo rules.
+            </p>
+          </div>
+
+          <div class="engine-card">
+            <div class="engine-card-head">
+              <h3>Akshaya</h3>
+              <span class="badge">Never-Empty</span>
+            </div>
+            <div class="engine-story">From the Akshaya Patra — showing how capital compounds when leaks stop.</div>
+            <p>
+              Runs historical compounding simulations on your own data and surfaces plain Investor Facts across stocks, ETFs, mutual funds, and bonds: your actual return vs. your fund's own return over the same dates, regular-plan commission cost in ₹, cost of SIP pauses, and portfolio fund overlap.
+            </p>
+          </div>
+
+          <div class="engine-card">
+            <div class="engine-card-head">
+              <h3>Sanjaya</h3>
+              <span class="badge">Facts Only</span>
+            </div>
+            <div class="engine-story">Like Sanjaya narrating Kurukshetra, reporting only what happened — never taking a side.</div>
+            <p>
+              Delivers short daily and weekly fact briefs from your own ledger. Exact rupee numbers, session splits, and rule counts — zero opinions, zero market predictions, zero tips.
+            </p>
+          </div>
+        </div>
+
+        <!-- Investor Facts Sample Preview -->
+        <div class="investor-preview">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
             <div>
-              <div id="sWindow" class="mono" style="font-size:13px;color:var(--brass);margin-bottom:6px;">09:15 – 09:45 IST · NSE Opening Volatility</div>
-              <div id="sInstrument" style="font-size:13px;color:var(--text-light-dim);margin-bottom:12px;">Nifty 50 &amp; Bank Nifty Options / NSE F&amp;O</div>
-              <p id="sSummary" style="font-size:14.5px;color:var(--text-light-muted);margin:0;line-height:1.65;">
-                Opening auctions carry wide bid-ask spreads and sudden 30–60 second wicks. Fixed tight stops get triggered quickly. Guard widens your initial stop buffer using live opening ATR and switches to normal trailing once liquidity settles.
-              </p>
+              <div class="mono" style="font-size:11px;color:var(--brass);letter-spacing:0.1em;">AKSHAYA · INVESTOR FACTS PREVIEW (MUTUAL FUNDS · ETFS · STOCKS · BONDS)</div>
+              <div style="font-size:17px;font-weight:700;margin-top:3px;">Plain rupee facts no broker dashboard puts in front of you</div>
             </div>
-
-            <div class="timeline-bars">
-              <div class="tbar-row">
-                <span class="mono" style="color:var(--text-light-muted);">Auto SL Band</span>
-                <div class="tbar-track"><div id="barSL" class="tbar-fill" style="width:82%;"></div></div>
-                <span id="valSL" class="mono" style="text-align:right;color:var(--text-light);">1.8× ATR</span>
-              </div>
-              <div class="tbar-row">
-                <span class="mono" style="color:var(--text-light-muted);">Auto TP Target</span>
-                <div class="tbar-track"><div id="barTP" class="tbar-fill" style="width:70%;background:linear-gradient(90deg,#16A34A,#4ADE80);"></div></div>
-                <span id="valTP" class="mono" style="text-align:right;color:var(--text-light);">Scaled TP</span>
-              </div>
-              <div class="tbar-row">
-                <span class="mono" style="color:var(--text-light-muted);">Smart Trail</span>
-                <div class="tbar-track"><div id="barTrail" class="tbar-fill" style="width:40%;background:linear-gradient(90deg,#60A5FA,#93C5FD);"></div></div>
-                <span id="valTrail" class="mono" style="text-align:right;color:var(--text-light);">Delayed 3m</span>
-              </div>
-            </div>
+            <span class="sample-tag">Illustrative sample data · Not investment advice</span>
           </div>
-          <p style="font-size:12px;color:var(--text-light-dim);margin:18px 0 0;padding-top:14px;border-top:1px solid var(--border-dark);">
-            Compliance note: Auto Stop-Loss, Auto Take-Profit, and Smart Trailing are strictly risk-protection tools configured by the trader. Kysmac never generates entry signals, stock picks, or investment advice.
-          </p>
-        </div>
-
-        <!-- 6 Guard Feature Cards -->
-        <div class="bento-grid">
-          <div class="dark-card">
-            <div class="icon-box">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div class="investor-grid">
+            <div class="investor-stat">
+              <div class="investor-stat-label">Timing Gap</div>
+              <div class="investor-stat-val">-4.2%</div>
+              <div class="investor-stat-desc">Your XIRR vs. your own fund's return over the exact same dates — what panic exits cost.</div>
             </div>
-            <h3>Auto Stop-Loss</h3>
-            <p>Prepares or attaches a protective stop on every new NSE F&amp;O or equity position, sized to current session volatility instead of a blind fixed point count.</p>
-          </div>
-
-          <div class="dark-card">
-            <div class="icon-box">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <div class="investor-stat">
+              <div class="investor-stat-label">Regular-Plan Drag</div>
+              <div class="investor-stat-val">₹34,600</div>
+              <div class="investor-stat-desc">Illustrative cumulative distributor commission difference vs. direct plans in your CAS.</div>
             </div>
-            <h3>Auto Take-Profit</h3>
-            <p>Stages your predefined profit targets so winning Nifty or Bank Nifty trades exit at the levels you chose before entering.</p>
-          </div>
-
-          <div class="dark-card">
-            <div class="icon-box">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+            <div class="investor-stat">
+              <div class="investor-stat-label">Paused SIP Cost</div>
+              <div class="investor-stat-val">4 Missed</div>
+              <div class="investor-stat-desc">Historical rupee difference from pausing SIPs during drawdowns instead of holding schedule.</div>
             </div>
-            <h3>Smart Trailing</h3>
-            <p>Adjusts your trailing stop using live liquidity and volatility width — breathing during morning trends and tightening during expiry closing swings.</p>
-          </div>
-
-          <div class="dark-card">
-            <div class="icon-box">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div class="investor-stat">
+              <div class="investor-stat-label">Fund Overlap</div>
+              <div class="investor-stat-val">61%</div>
+              <div class="investor-stat-desc">Shared underlying stocks across 4 equity funds you thought were diversified.</div>
             </div>
-            <h3>Daily Loss Cap &amp; Lot Alerts</h3>
-            <p>Set a rupee loss ceiling (e.g., ₹10,000/day) and maximum lot size. Guard alerts you immediately and initiates protective exits on open positions when your limit is breached.</p>
-          </div>
-
-          <div class="dark-card">
-            <div class="icon-box">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            </div>
-            <h3>Post-Loss Cooldown</h3>
-            <p>Triggers a timed cooldown reminder after consecutive losing trades or rapid-fire order stacking so you can step back before placing the next order.</p>
-          </div>
-
-          <div class="dark-card">
-            <div class="icon-box">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </div>
-            <h3>No-Trade Hours</h3>
-            <p>Flags your historically weakest trading windows (such as 11:30–13:30 IST mid-day chop) derived from your own Leak Report history.</p>
-          </div>
-        </div>
-
-        <!-- Modest Family Rule Lock Teaser -->
-        <div class="family-teaser">
-          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <span class="family-teaser-badge">COMING</span>
-            <span style="font-size:14.5px;color:var(--text-light);">
-              <strong>Family Rule Lock</strong> — rules you set while calm can only be loosened with a family member's approval.
-            </span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SEBI Retail Algo Rules Compliance Section (P0-7) -->
+    <!-- Facts, Not Tips Manifesto -->
+    <section id="manifesto" class="section-light">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>SANJAYA MANIFESTO · CLEAR BOUNDARIES</div>
+        <h2 class="h2">Facts, not tips.</h2>
+        <div class="manifesto-hardline">We never tell you what to buy or sell.</div>
+        <p class="lead">
+          India has enough noise telling traders which strike to buy and investors which fund is "best". Kysmac takes the opposite side: radical honesty about your own behaviour, backed strictly by your own ledger and public official data.
+        </p>
+
+        <div class="split-grid">
+          <div class="split-card">
+            <h3>What Kysmac shows you</h3>
+            <ul class="split-list yes">
+              <li>Exact rupee facts from your own tradebook CSV and Consolidated Account Statement (CAS).</li>
+              <li>Where your own calm decisions (Arjuna) differ from your impulsive bursts.</li>
+              <li>Official public facts — expense ratios, fund overlap, AMFI &amp; SEBI disclosures.</li>
+              <li>Historical simulations of the rules <em>you</em> choose on <em>your</em> own past data.</li>
+              <li>Daily and weekly Sanjaya fact briefs with timestamps and zero spin.</li>
+            </ul>
+          </div>
+
+          <div class="split-card">
+            <h3>What Kysmac never does</h3>
+            <ul class="split-list no">
+              <li>No buy/sell calls, stock tips, option strikes, or model portfolios.</li>
+              <li>No "we think this fund is good" recommendations while unregistered.</li>
+              <li>No guaranteed profits, win-rate promises, or performance-linked fees.</li>
+              <li>No holding your money, pooling funds, or taking brokerage kickbacks.</li>
+              <li>No fake certifications, invented testimonials, or inflated numbers.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="roadmap-callout">
+          <span class="badge">ROADMAP</span>
+          <div><strong>Advice layer with a SEBI-registered partner — planned.</strong> Until a SEBI-registered Investment Adviser partnership or registration is in place, Kysmac operates strictly as a facts-only analytics and user-configured discipline tool.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEBI Algo Rules -->
     <section id="algo-rules" class="section-carbon">
       <div class="container">
         <div class="eyebrow"><span class="eyebrow-dot"></span>REGULATORY ARCHITECTURE · INDIA</div>
-        <h2 class="h2">How Guard works with SEBI's retail algo rules.</h2>
+        <h2 class="h2">Built around SEBI's retail algo rules from day one.</h2>
         <p class="lead">
-          Under <a class="inline-link" href="https://www.sebi.gov.in/sebi_data/attachdocs/feb-2025/1738665456458.pdf" target="_blank" rel="noopener noreferrer">SEBI's 4 February 2025 circular on retail algorithmic trading (PDF)</a>, in force for all Indian brokers from 1 April 2026, automated order routing follows strict exchange controls. Kysmac Guard is designed around these rules from the ground up.
+          Under <a class="inline-link" href="https://www.sebi.gov.in/sebi_data/attachdocs/feb-2025/1738665456458.pdf" target="_blank" rel="noopener noreferrer">SEBI's 4 February 2025 circular on retail algorithmic trading (PDF)</a>, automated order routing follows strict exchange controls. Kavach and Kallanai are architected to respect these boundaries completely.
         </p>
 
         <div class="algo-grid">
           <div class="algo-card">
-            <div class="card-num" style="color:var(--brass);">01 / EMPANELLED ROUTES</div>
-            <h3>Broker as principal, static IP &amp; algo tagging</h3>
-            <p>Automated orders must flow through the stock broker as principal via exchange-empanelled algo providers, using a registered static IP, OAuth/2FA login, and exchange algo order tags. Guard will offer automated protection only through broker-approved, empanelled routes.</p>
+            <div class="card-num" style="color:var(--brass);">01 / ALERT &amp; ONE-TAP MODE FIRST</div>
+            <h3>No unapproved automated orders</h3>
+            <p>Until exchange empanelment is active via an approved broker route, Kavach operates in read-only monitoring, alert, and one-tap mode — notifying you so you confirm your own broker GTT, stop-loss, or kill switch yourself.</p>
           </div>
 
           <div class="algo-card">
-            <div class="card-num" style="color:var(--brass);">02 / ALERT &amp; ONE-TAP MODE</div>
-            <h3>User-confirmed GTT / SL until empanelment</h3>
-            <p>Until exchange empanelment is active for your broker, Guard runs in alert and one-tap mode: it monitors your session and notifies you so you confirm protective GTT or stop-loss orders yourself.</p>
+            <div class="card-num" style="color:var(--brass);">02 / EMPANELLED ROUTES ONLY</div>
+            <h3>Broker as principal, static IP &amp; algo tags</h3>
+            <p>Any future automated protective order routing will run strictly through exchange-empanelled algo providers with the stock broker as principal, using registered static IPs, OAuth/2FA login, and exchange algo order tags.</p>
           </div>
 
           <div class="algo-card">
-            <div class="card-num" style="color:var(--brass);">03 / WHITE-BOX LOGIC</div>
-            <h3>Published, transparent rule logic</h3>
-            <p>Black-box algorithmic logic requires Research Analyst (RA) registration. Guard's rule formulas (ATR multipliers, trailing steps, cooldown timers) are fully published and user-configured — white-box risk tooling, never signals.</p>
+            <div class="card-num" style="color:var(--brass);">03 / WHITE-BOX &amp; USER-HELD</div>
+            <h3>Transparent rules &amp; zero fund custody</h3>
+            <p>Every Kavach rule is white-box and user-configured (never black-box signals). For Kallanai (coming soon), sweeps execute strictly through your own UPI AutoPay or SIP mandate on your own registered investment app or AMC.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Security: Your Account Stays Yours -->
+    <!-- Security -->
     <section id="security" class="section-light">
       <div class="container">
         <div class="eyebrow"><span class="eyebrow-dot"></span>ARCHITECTURE &amp; SECURITY</div>
@@ -677,8 +698,8 @@
 
           <div class="sec-card">
             <div class="card-num">03 / HONEST SCOPE</div>
-            <h3>Built to place protective orders only</h3>
-            <p>Standard broker API tokens technically permit general order placement. Guard's code is built to place protective orders only, logs every API call for you to audit, and cannot initiate fund withdrawals (which brokers restrict at the bank/account level).</p>
+            <h3>Built for protective actions only</h3>
+            <p>Standard broker API tokens technically permit general order placement. Kavach's code is built for protective actions only, logs every API call for you to audit, and cannot initiate fund withdrawals (which brokers restrict at the bank/account level).</p>
           </div>
 
           <div class="sec-card">
@@ -690,169 +711,135 @@
           <div class="sec-card">
             <div class="card-num">05 / CLEAR LIMITS</div>
             <h3>Audit log &amp; one-click disconnect</h3>
-            <p>Inspect every rule check, alert, and protective order in a timestamped audit log, and revoke access in one click. Note: Guard cannot block orders you place directly inside your broker's own app.</p>
+            <p>Inspect every rule check, alert, and action in a timestamped audit log, and revoke access in one click. Note: Kysmac cannot physically block orders you place directly inside your broker's own app.</p>
           </div>
 
           <div class="sec-card wide">
-            <div class="card-num" style="color:var(--brass);">HONEST DISCLOSURE</div>
+            <div class="card-num" style="color:#8A651C;">HONEST DISCLOSURE</div>
             <h3>No fake badges</h3>
-            <p>We do not claim ISO, SOC2, or regulatory certifications we do not hold. As an early-stage Indian technology proprietorship, we rely on minimal permissions, readable audit logs, and plain disclosure.</p>
+            <p>We do not claim ISO, SOC2, or regulatory certifications we do not hold. As an independent Indian technology proprietorship, we rely on minimal permissions, readable audit logs, and plain disclosure.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Pricing & 30-Day Refund -->
+    <!-- Pricing -->
     <section id="pricing" class="section-dark">
       <div class="container">
         <div class="eyebrow"><span class="eyebrow-dot"></span>SIMPLE PRICING</div>
-        <h2 class="h2">Founding pricing announced at launch — Leak Report free forever.</h2>
+        <h2 class="h2">Drishti is free forever. Founding pricing announced at launch.</h2>
         <p class="lead">
-          No hidden tiers, no percentage of your capital, no brokerage kickbacks, and no performance-linked pricing claims.
+          No hidden tiers, no percentage of your capital, no brokerage kickbacks, and no performance-linked claims.
         </p>
 
         <div class="pricing-grid">
           <div class="price-card">
             <div>
-              <div class="eyebrow" style="margin-bottom:8px;">AVAILABLE NOW</div>
-              <h3 style="font-size:24px;">Leak Report</h3>
+              <div class="eyebrow" style="margin-bottom:8px;">AVAILABLE NOW · ON-DEVICE</div>
+              <h3 style="font-size:24px;">Drishti Report</h3>
               <div class="price-amount num">₹0 <span class="price-period">/ free forever</span></div>
-              <p style="font-size:14px;color:var(--text-light-muted);">Drop your broker tradebook CSV in your browser and inspect where rupees leak — 100% on-device.</p>
+              <p style="font-size:14px;color:var(--text-light-muted);">Drop your broker tradebook CSV right in your browser and inspect your leaks in ₹ — nothing leaves your device.</p>
               <ul class="check-list">
-                <li>Trading-after-peak &amp; intraday giveback breakdown in ₹</li>
-                <li>Rapid order stacking, losing-streak &amp; revenge trade detection</li>
-                <li>Brokerage &amp; cost-drag calculation</li>
-                <li>Time-of-day IST breakdown across your sessions</li>
-                <li>Limits derived from the rules and history you provide — you confirm every value</li>
-                <li>Shareable anonymised Discipline Receipt PNG</li>
+                <li>Intraday post-peak giveback &amp; net rupee breakdown</li>
+                <li>Rapid order stacking, losing-streak &amp; revenge-trade detection</li>
+                <li>IST time-of-day edge map across your sessions</li>
+                <li>Interactive historical replay of your own Kavach limits</li>
+                <li>Shareable anonymised Mudra Discipline Receipt PNG</li>
               </ul>
             </div>
-            <a href="#leak-report" class="btn btn-primary btn-lg" style="width:100%;">Get your free Leak Report</a>
+            <a href="#drishti-report" class="btn btn-primary btn-lg" style="width:100%;">
+              <span>Get your free Drishti report</span>
+              <span class="btn-sub">(Leak Report)</span>
+            </a>
           </div>
 
           <div class="price-card featured">
             <div>
               <div class="eyebrow" style="margin-bottom:8px;">LAUNCHING SOON</div>
-              <h3 style="font-size:24px;">Kysmac Guard</h3>
+              <h3 style="font-size:24px;">Kysmac Full Suite</h3>
               <div class="price-amount num" style="font-size:26px;line-height:1.25;">Founding pricing <span class="price-period">announced at launch</span></div>
-              <p style="font-size:14px;color:var(--text-light-muted);">Session-adaptive risk protection and discipline alerts built for Indian market hours.</p>
+              <p style="font-size:14px;color:var(--text-light-muted);">Arjuna, Kavach, Akshaya, Sanjaya, and Mudra across trading &amp; investing — plus Kallanai (coming soon).</p>
               <ul class="check-list">
-                <li>Session-adaptive Auto Stop-Loss, Auto TP &amp; Smart Trailing</li>
-                <li>Daily loss cap (₹) &amp; lot-size alerts with protective exits</li>
-                <li>Post-loss cooldown &amp; no-trade hour alerts</li>
-                <li>Alert &amp; one-tap mode now; broker-empanelled automation planned</li>
-                <li>Per-user encrypted daily token, full audit log &amp; one-click disconnect</li>
+                <li><strong>Arjuna:</strong> Personal focused-self model &amp; live drift tracking in ₹</li>
+                <li><strong>Kavach:</strong> Burst, revenge, size-jump &amp; post-peak guard alerts</li>
+                <li><strong>Akshaya:</strong> Compounding simulations &amp; MF/ETF/stock/bond facts</li>
+                <li><strong>Sanjaya:</strong> Daily &amp; weekly facts-only ledger briefs</li>
+                <li><strong>Mudra:</strong> Verified discipline score &amp; shareable seal</li>
+                <li><strong>Kallanai (Coming soon):</strong> Rule-break sweep tracking via your own UPI AutoPay / AMC mandate</li>
               </ul>
               <div class="guarantee-box">
                 <strong>Refund Policy:</strong> Cancel anytime. Full refund within 30 days, no questions.
               </div>
             </div>
-            <a href="#leak-report" class="btn btn-ghost btn-lg" style="width:100%;">Get your free Leak Report</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- One-Line Phase 2 Roadmap (P1-14) -->
-    <section class="roadmap-strip" aria-label="Roadmap">
-      <div class="container">
-        <p>
-          <strong style="color:var(--brass);font-family:'JetBrains Mono',monospace;font-size:12px;margin-right:8px;">ROADMAP · PHASE 2</strong>
-          Read-only Consolidated Account Statement (CAS) behavioural checks for mutual fund and equity investors (stopped SIPs, panic redemptions, concentration, and fund overlap), without recommending stocks or funds.
-        </p>
-      </div>
-    </section>
-
-    <!-- What We Don't Do -->
-    <section class="section-light">
-      <div class="container">
-        <div class="eyebrow"><span class="eyebrow-dot"></span>CLEAR BOUNDARIES</div>
-        <h2 class="h2">What we don't do.</h2>
-        <p class="lead">
-          Here is where Kysmac draws a hard line.
-        </p>
-
-        <div class="dont-grid">
-          <div class="dont-item">
-            <span class="dont-x" aria-hidden="true">✕</span>
-            <div>
-              <h4>No SEBI-registered advice</h4>
-              <p>Kysmac Technologies is a software tool, not a SEBI-registered Investment Adviser (IA) or Research Analyst (RA).</p>
-            </div>
-          </div>
-          <div class="dont-item">
-            <span class="dont-x" aria-hidden="true">✕</span>
-            <div>
-              <h4>No tips, calls, or signals</h4>
-              <p>We never tell you what to buy, sell, or hold — in Nifty, Bank Nifty, stocks, or mutual funds.</p>
-            </div>
-          </div>
-          <div class="dont-item">
-            <span class="dont-x" aria-hidden="true">✕</span>
-            <div>
-              <h4>No profit or return claims</h4>
-              <p>Discipline software helps you track and follow your own rules, but market risk always remains yours.</p>
-            </div>
-          </div>
-          <div class="dont-item">
-            <span class="dont-x" aria-hidden="true">✕</span>
-            <div>
-              <h4>No fund or stock picking</h4>
-              <p>Even in planned Phase 2 investing checks, we analyse behaviour and overlap — never rank or recommend funds.</p>
-            </div>
-          </div>
-          <div class="dont-item">
-            <span class="dont-x" aria-hidden="true">✕</span>
-            <div>
-              <h4>No custody of money</h4>
-              <p>Your capital stays 100% with your Indian broker. We never accept deposits or touch fund transfers.</p>
-            </div>
-          </div>
-          <div class="dont-item">
-            <span class="dont-x" aria-hidden="true">✕</span>
-            <div>
-              <h4>No fake social proof</h4>
-              <p>No invented testimonials, inflated user counts, or unauthorised broker logos.</p>
-            </div>
+            <a href="#arjuna" class="btn btn-ghost btn-lg btn-inline" style="width:100%;">See your Arjuna (sample) →</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="section-dark">
+    <section id="faq" class="section-carbon">
       <div class="container">
-        <div class="eyebrow"><span class="eyebrow-dot"></span>QUESTIONS</div>
-        <h2 class="h2">Straight answers.</h2>
-
+        <div class="eyebrow"><span class="eyebrow-dot"></span>FREQUENTLY ASKED QUESTIONS</div>
+        <h2 class="h2">Plain answers.</h2>
         <div class="faq-list">
-          <div class="faq-item open">
-            <button class="faq-q" aria-expanded="true">
-              <span>Is Kysmac SEBI-registered?</span>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>What is Arjuna, and how is it different from a trading journal?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-a">
-              No. Kysmac Technologies is a software and behavioural analytics provider. We do not give investment advice, trade recommendations, stock tips, or model portfolios. You decide every trade and configure your own risk rules.
+              A journal shows you charts after the day is already over. Arjuna builds a personal model of you on your calmest, best-executed days from your own history, then compares today's live behaviour against that baseline — showing in rupees when you're drifting from your own focused self.
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-q" aria-expanded="false">
-              <span>How does Kysmac Guard comply with SEBI's 2025 retail algo circular?</span>
+              <span>How does Kallanai work without Kysmac touching my money or picking funds?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-a">
-              Under SEBI's 4 February 2025 circular (in force for all brokers from 1 April 2026), automated retail orders must go through the broker as principal via exchange-empanelled algo providers, with static IP registration, OAuth/2FA, and algo tagging. Guard will offer automated protection only through broker-approved, empanelled routes. Until empanelment is active for a broker, Guard runs in alert and one-tap mode where you confirm protective orders (GTT/SL) yourself. All Guard rule logic is published (white box).
+              Kallanai (coming soon) never holds funds and never recommends or selects any mutual fund or scheme. You pick your own long-term fund and set up your own UPI AutoPay or SIP mandate directly with your registered investment platform or AMC. When you break a rule you configured, Kysmac logs the trigger and tracks the swept principal compounding over time.
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-q" aria-expanded="false">
-              <span>Which Indian brokers are planned for Kysmac Guard?</span>
+              <span>What is Mudra?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-a">
-              Planned integrations include Zerodha, Upstox, Kotak Neo, Angel One, and Dhan via broker-approved routes. The free on-device CSV Leak Report works today with tradebook CSV exports from Zerodha, Upstox, Kotak Neo, or any generic CSV using manual column mapping.
+              Mudra is your verified, shareable discipline score based on rules kept, Arjuna edge consistency, and mistake trend — not P&amp;L screenshots. You can already generate an anonymised Mudra Discipline Receipt PNG locally in your browser from the free Drishti report above.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Does Kysmac cover mutual funds, bonds, stocks, and ETFs — not just F&amp;O?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              Yes. Through Akshaya, Kysmac surfaces plain facts across options, F&amp;O, stocks, ETFs, mutual funds, and bonds: your actual return versus your fund's own return over the exact same dates (the timing gap), regular-plan fee drag in ₹, the historical cost of paused SIPs, and overlapping holdings across your funds.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Is Kysmac SEBI-registered? Do you give buy/sell tips?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              No. Kysmac Technologies is not SEBI-registered as an Investment Adviser, Research Analyst, Portfolio Manager, or Stock Broker. We never tell you what to buy or sell — every output is strictly facts from your own ledger and public official data. An advice layer with a SEBI-registered partner is planned for the future.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>How does Kavach work with SEBI's retail algo trading rules?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              Under SEBI's 4 February 2025 circular, automated order routing requires exchange-empanelled algo routes with the broker as principal. Until empanelment is active for a broker, Kavach runs strictly in read-only monitoring, alert, and one-tap mode so you confirm protective GTT, stop-loss, or kill-switch actions yourself.
             </div>
           </div>
 
@@ -862,7 +849,7 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-a">
-              No. The Leak Report runs 100% locally in your browser — your CSV file is never uploaded. For Kysmac Guard, authentication happens on your broker's official OAuth page and issues a daily-expiring access token encrypted with a per-user key. While broker tokens technically allow general orders, Guard is built to place protective orders only, logs every action for you, and cannot withdraw funds.
+              No. The Drishti Leak Report runs 100% locally in your browser — your CSV file is never uploaded. For connected products, authentication happens on your broker's official OAuth page and issues a daily-expiring access token encrypted with a per-user key. While broker tokens technically allow general orders, Kavach is built for protective actions only, logs every call for you, and cannot withdraw funds.
             </div>
           </div>
 
@@ -872,43 +859,24 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-a">
-              The on-device Leak Report is free forever. Founding pricing for Kysmac Guard will be announced at launch. All paid Guard subscriptions carry an unconditional refund policy: cancel anytime, full refund within 30 days, no questions.
+              The on-device Drishti Leak Report is free forever. Founding pricing for the Kysmac Full Suite will be announced at launch. All paid subscriptions carry an unconditional refund policy: cancel anytime, full refund within 30 days, no questions.
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-q" aria-expanded="false">
-              <span>Are the default numbers in the Leak Report real customer returns?</span>
+              <span>Are the default numbers shown on this site real customer returns?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-a">
-              No. The bundled sample dataset is clearly labelled illustrative data so you can test the tool immediately. Drop your own broker tradebook CSV to see your actual local numbers — nothing leaves your device.
+              No. Every default figure in Drishti, Arjuna, Kallanai, Mudra, and Akshaya is clearly labelled illustrative sample data so you can explore the product immediately. Drop your own broker CSV in Drishti to see your actual local numbers — nothing leaves your device.
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Guard Early Access Note (No Data Capture, P0-1) -->
-    <section id="early-access" class="section-carbon">
-      <div class="container">
-        <div class="early-access-card">
-          <div style="max-width:620px;">
-            <div class="eyebrow"><span class="eyebrow-dot"></span>KYSMAC GUARD · EARLY ACCESS</div>
-            <h2 class="h2" style="font-size:clamp(24px,3.4vw,34px);margin-top:8px;">Guard early access opens soon.</h2>
-            <p class="lead" style="margin-top:12px;">
-              We are not collecting emails on this page yet. Start today with the free on-device Leak Report — drop your broker CSV, inspect your habits in rupees, and replay your own rules locally.
-            </p>
-          </div>
-          <div>
-            <a href="#leak-report" class="btn btn-primary btn-lg">Get your free Leak Report</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-top">
@@ -924,8 +892,11 @@
           <span class="brand-wordmark">KYSMAC</span>
         </a>
         <div class="footer-links">
-          <a href="#leak-report">Leak Report</a>
-          <a href="#guard">Guard</a>
+          <a href="#drishti-report">Drishti</a>
+          <a href="#arjuna">Arjuna</a>
+          <a href="#kallanai">Kallanai</a>
+          <a href="#mudra">Mudra</a>
+          <a href="#edge-engine">Edge Engine</a>
           <a href="#algo-rules">SEBI Algo Rules</a>
           <a href="#security">Security</a>
           <a href="#pricing">Pricing</a>
@@ -935,10 +906,10 @@
       </div>
       <div class="footer-legal">
         <div class="footer-entity">
-          Kysmac Technologies · Proprietor: Maniraj Sivashankaran · Udyam Registration: UDYAM-TN-13-0045431 · Vedaranyam, Tamil Nadu, India · kysmac.com
+          Kysmac Technologies · Proprietor: Maniraj Sivashankaran · Udyam Registration: UDYAM-TN-13-0045431 · Vedaranyam, Tamil Nadu, India · kysmac.com · <span lang="ta" style="color:var(--brass);">உங்கள் சிறந்த வடிவம்</span>
         </div>
         <p style="margin:0;">
-          <strong>Disclaimer:</strong> Kysmac Technologies builds behavioural analytics and trader-configured risk-protection software. Kysmac Technologies is <strong>not</strong> registered with the Securities and Exchange Board of India (SEBI) as an Investment Adviser (IA), Research Analyst (RA), Portfolio Manager, or Stock Broker. Nothing on this website constitutes investment advice, a trade recommendation, or a guarantee of profit or protection against market losses. Derivatives (F&amp;O) trading carries substantial risk of capital loss. All default visuals, charts, and rupee figures shown on this site are clearly labelled illustrative sample data. Broker names (Zerodha, Upstox, Kotak Neo, Angel One, Dhan) are referenced purely to describe planned compatibility and do not imply endorsement or partnership.
+          <strong>Disclaimer:</strong> Kysmac Technologies builds facts-only behavioural analytics and user-configured capital discipline software. Kysmac Technologies is <strong>not</strong> registered with the Securities and Exchange Board of India (SEBI) as an Investment Adviser (IA), Research Analyst (RA), Portfolio Manager, or Stock Broker. Nothing on this website constitutes investment advice, a buy/sell recommendation, or a guarantee of profit or protection against market losses. Derivatives (F&amp;O) trading carries substantial risk of capital loss (over 9 in 10 individual Indian F&amp;O traders incurred net losses per SEBI's Sep 2024 study and FY25 update). All default visuals, scores, and rupee figures on this site are clearly labelled illustrative sample data. Kallanai (coming soon) never holds user funds or selects investment schemes; any sweep executes solely via the user's own UPI AutoPay or SIP mandate on their own registered investment platform or AMC. Broker names (Zerodha, Upstox, Kotak Neo, Angel One, Dhan) are referenced purely to describe format compatibility and do not imply endorsement or partnership.
         </p>
       </div>
     </div>
