@@ -605,13 +605,15 @@
   function renderDisciplineReceipt(canvas, analysis, replay) {
     const nativeFillText = canvas.getContext('2d').fillText;
     const i18n = global.KysmacI18n;
-    if (i18n && i18n.lang === 'ta') {
+    if (i18n && i18n.lang !== 'en') {
       const c = canvas.getContext('2d');
+      const indicFonts = { ta: 'Noto Sans Tamil', hi: 'Noto Sans Devanagari', te: 'Noto Sans Telugu', kn: 'Noto Sans Kannada', ml: 'Noto Sans Malayalam' };
+      const indicFont = indicFonts[i18n.lang] || 'Noto Sans Tamil';
       c.fillText = function (text, x, y) {
         const translated = i18n.t(text);
         if (translated !== String(text)) {
           const oldFont = c.font;
-          c.font = oldFont + ', "Noto Sans Tamil", sans-serif';
+          c.font = oldFont + ', "' + indicFont + '", sans-serif';
           const left = x;
           let width = canvas.width - 72 - left;
           if (x === canvas.width - 222) width = 138;
