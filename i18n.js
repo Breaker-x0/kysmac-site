@@ -30,15 +30,16 @@
   }
 
   const patterns = [
+    [/^(\d{2}:\d{2}(?:–\d{2}:\d{2})?) IST$/, 'm', m => m[1] + ' இந்திய நேரம்'],
     [/^(\d+) entries in (\d+) min$/, 'm', m => m[2] + ' நிமிடங்களில் ' + m[1] + ' டிரேடுகள்'],
     [/^Peak (.+)$/, 'm', m => 'உச்சம் ' + m[1]],
     [/^Close: (.+)$/, 'm', m => 'முடிவு: ' + m[1]],
     [/^(₹[\d,]+) \/ yr$/, 'm', m => m[1] + ' / ஆண்டு'],
-    [/^(₹[\d,]+) \/ month redirected$/, 'm', m => 'மாதத்துக்கு ' + m[1] + ' சேமிப்புக்கு மாற்றம்'],
-    [/^On-device · (.+)$/, 'm', m => 'உங்கள் சாதனத்தில் · ' + m[1]],
+    [/^(₹[\d,]+) saved per month$/, 'm', m => 'மாதத்துக்கு ' + m[1] + ' சேமிப்புக்கு மாற்றம்'],
+    [/^On your device · (.+)$/, 'm', m => 'உங்கள் சாதனத்தில் · ' + m[1]],
     [/^of loss came from$/, 'm', () => 'நஷ்டம்'],
     [/^trade\(s\) your rules would have blocked ·$/, 'm', () => 'தடுக்கப்பட்டிருக்கும் டிரேடுகள் ·'],
-    [/^Could not parse this CSV locally: (.+)$/, 'm', m => 'இந்த CSV-ஐ உங்கள் சாதனத்தில் படிக்க முடியவில்லை: ' + tr(m[1])],
+    [/^Could not read this file on your device: (.+)$/, 'm', m => 'இந்த CSV-ஐ உங்கள் சாதனத்தில் படிக்க முடியவில்லை: ' + tr(m[1])],
     [/^Re-entries within (\d+) min of a loss, size jumps after a loss, or trades placed during a 2\+ losing streak\.$/, 'm',
       m => 'நஷ்டத்துக்குப் பிறகு ' + m[1] + ' நிமிடங்களுக்குள் மீண்டும் செய்த டிரேடுகள், நஷ்டத்துக்குப் பின் அளவைக் கூட்டிய டிரேடுகள், அல்லது 2 அல்லது அதற்கு மேற்பட்ட தொடர் நஷ்டங்களுக்கிடையே செய்த டிரேடுகள்.'],
     [/^Entries opened within (\d+) seconds of the previous entry\.$/, 'm', m => 'முந்தைய டிரேடிலிருந்து ' + m[1] + ' வினாடிகளுக்குள் தொடங்கிய டிரேடுகள்.'],
@@ -126,9 +127,9 @@
     if (!strong) return null;
     const children = Array.from(el.childNodes);
     const elements = children.filter(n => n.nodeType === 1);
-    if (elements.length !== 5 || !norm(strong.textContent).startsWith('Historical Replay')) return null;
+    if (elements.length !== 5 || !norm(strong.textContent).startsWith('Test on your past trades')) return null;
     return {
-      template: '<0>பழைய டிரேடுகளின் சோதனை (நீங்கள் ஏற்றிய தரவில்):</0> உங்கள் விதிகள் தடுத்திருக்கும் <2>' + elements[2].textContent + '</2> டிரேடுகளால் <1>' + elements[1].textContent + '</1> நஷ்டம் ஏற்பட்டது · விதிகளைக் கடைப்பிடித்த விகிதம்: <3>' + elements[3].textContent + '</3>. <4>' + tr(elements[4].textContent) + '</4>'
+      template: '<0>உங்கள் பழைய டிரேடுகளின் சோதனை:</0> உங்கள் விதிகள் தடுத்திருக்கும் <2>' + elements[2].textContent + '</2> டிரேடுகளால் <1>' + elements[1].textContent + '</1> நஷ்டம் ஏற்பட்டது · விதிகளைக் கடைப்பிடித்த விகிதம்: <3>' + elements[3].textContent + '</3>. <4>' + tr(elements[4].textContent) + '</4>'
     };
   }
 
@@ -225,8 +226,8 @@
         const data = window.KYSMAC_TA;
         if (!data) { reject(new Error('Tamil dictionary unavailable')); return; }
         // Normalise keys in the same way as page text.
-        dict = new Map(Object.entries(data.text).map(([k, v]) => [norm(k), v]));
-        blockMap = new Map((data.blocks || []).map(b => [norm(b.key), b.ta]));
+        dict = new Map(Object.entries(data.text).map(([k, v]) => [norm(window.KYSMAC_AI.fill(k)), window.KYSMAC_AI.fill(v)]));
+        blockMap = new Map((data.blocks || []).map(b => [norm(window.KYSMAC_AI.fill(b.key)), window.KYSMAC_AI.fill(b.ta)]));
         resolve();
       };
       s.onerror = () => { s.remove(); loading = null; reject(new Error('Tamil dictionary unavailable')); };
@@ -307,6 +308,7 @@
   };
 
   function init() {
+    window.KYSMAC_AI_SYNC();
     const nav = document.querySelector('header .nav-inner');
     if (nav) {
       let actions = nav.querySelector('.nav-actions');

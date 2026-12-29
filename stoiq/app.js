@@ -1,4 +1,4 @@
-/* Kysmac Technologies — Interactive UI & On-Device Lumen Leak Report */
+/* Kysmac Technologies — Interactive UI & On-Device Report Leak Report */
 (function () {
   // Mobile menu
   const menuBtn = document.getElementById('menuBtn');
@@ -35,37 +35,37 @@
     });
   });
 
-  // Prime interactive sample scenarios
-  const PRIME_SCENARIOS = {
+  // Best interactive sample scenarios
+  const BEST_SCENARIOS = {
     expiry: {
-      badge: 'Drifting',
+      badge: 'Acting differently',
       badgeClass: 'badge badge-red',
       todayWindow: '13:45–15:10 IST',
-      todaySize: '4.0× calm size',
+      todaySize: '4 times your usual size',
       todayPace: '6 entries in 14 min',
-      todayAction: 'Chasing after loss',
+      todayAction: 'Trying to win back a loss',
       bestWindow: '09:30–11:15 IST',
-      bestSize: '1.0× fixed lot',
+      bestSize: 'Same amount each time',
       bestPace: 'Max 2 / hour',
-      bestAction: '15-min pause post-loss',
+      bestAction: '15-minute break after a loss',
       align: 34,
       color: 'var(--red)',
-      verdict: 'Illustrative drift: this late-session burst pattern cost ₹18,400 across 9 similar past sessions.',
+      verdict: 'Example: Similar rushed trades near the end of the day cost ₹18,400 over 9 past days.',
     },
     calm: {
       badge: 'Aligned',
       badgeClass: 'badge badge-green',
       todayWindow: '09:35–10:50 IST',
-      todaySize: '1.0× fixed lot',
+      todaySize: 'Same amount each time',
       todayPace: '2 entries in 75 min',
       todayAction: 'Waiting for setup',
       bestWindow: '09:30–11:15 IST',
-      bestSize: '1.0× fixed lot',
+      bestSize: 'Same amount each time',
       bestPace: 'Max 2 / hour',
-      bestAction: '15-min pause post-loss',
+      bestAction: '15-minute break after a loss',
       align: 94,
       color: 'var(--green)',
-      verdict: 'Illustrative alignment: today’s timing, sizing, and spacing closely match your calmest sessions.',
+      verdict: 'Example: Today’s timing and trade sizes are close to your calmest days.',
     },
     sip: {
       badge: 'Off-Plan',
@@ -80,59 +80,59 @@
       bestAction: 'Hold through volatility',
       align: 41,
       color: 'var(--red)',
-      verdict: 'Illustrative gap: past SIP pauses during drawdowns widened your return vs. fund return by 4.2%.',
+      verdict: 'Example: When you paused monthly investments during past market falls, the gap between your return and your fund’s return grew by 4.2%.',
     },
   };
 
-  const scenarioBtns = Array.from(document.querySelectorAll('[data-prime-scenario]'));
-  function setPrimeScenario(key) {
-    const s = PRIME_SCENARIOS[key];
+  const scenarioBtns = Array.from(document.querySelectorAll('[data-best-scenario]'));
+  function setBestScenario(key) {
+    const s = BEST_SCENARIOS[key];
     if (!s) return;
-    scenarioBtns.forEach((b) => b.classList.toggle('active', b.dataset.primeScenario === key));
-    const badge = document.getElementById('primeTodayBadge');
+    scenarioBtns.forEach((b) => b.classList.toggle('active', b.dataset.bestScenario === key));
+    const badge = document.getElementById('bestTodayBadge');
     if (badge) {
       badge.textContent = s.badge;
       badge.className = s.badgeClass;
     }
     const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-    setText('primeTodayWindow', s.todayWindow);
-    setText('primeTodaySize', s.todaySize);
-    setText('primeTodayPace', s.todayPace);
-    setText('primeTodayAction', s.todayAction);
-    setText('primeBestWindow', s.bestWindow);
-    setText('primeBestSize', s.bestSize);
-    setText('primeBestPace', s.bestPace);
-    setText('primeBestAction', s.bestAction);
-    setText('primeVerdict', s.verdict);
-    const alignEl = document.getElementById('primeAlignVal');
+    setText('bestTodayWindow', s.todayWindow);
+    setText('bestTodaySize', s.todaySize);
+    setText('bestTodayPace', s.todayPace);
+    setText('bestTodayAction', s.todayAction);
+    setText('bestBestWindow', s.bestWindow);
+    setText('bestBestSize', s.bestSize);
+    setText('bestBestPace', s.bestPace);
+    setText('bestBestAction', s.bestAction);
+    setText('bestVerdict', s.verdict);
+    const alignEl = document.getElementById('bestAlignVal');
     if (alignEl) {
       alignEl.textContent = s.align + '%';
       alignEl.style.color = s.color;
     }
-    const fill = document.getElementById('primeMeterFill');
+    const fill = document.getElementById('bestMeterFill');
     if (fill) {
       fill.style.width = s.align + '%';
       fill.style.background = s.color;
     }
   }
-  scenarioBtns.forEach((btn) => btn.addEventListener('click', () => setPrimeScenario(btn.dataset.primeScenario)));
+  scenarioBtns.forEach((btn) => btn.addEventListener('click', () => setBestScenario(btn.dataset.bestScenario)));
 
-  // Phoenix interactive sweep arithmetic (pure contribution math, zero return promises)
-  const sweepBtns = Array.from(document.querySelectorAll('[data-phoenix-amt]'));
-  function setPhoenixAmt(amt) {
+  // Savings interactive sweep arithmetic (pure contribution math, zero return promises)
+  const sweepBtns = Array.from(document.querySelectorAll('[data-savings-amt]'));
+  function setSavingsAmt(amt) {
     const n = Number(amt) || 500;
-    sweepBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.phoenixAmt) === n));
+    sweepBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.savingsAmt) === n));
     const fmt = (v) => '₹' + v.toLocaleString('en-IN');
-    const perBreak = document.getElementById('phoenixPerBreak');
-    const monthly = document.getElementById('phoenixMonthly');
-    const annual = document.getElementById('phoenixAnnual');
+    const perBreak = document.getElementById('savingsPerBreak');
+    const monthly = document.getElementById('savingsMonthly');
+    const annual = document.getElementById('savingsAnnual');
     if (perBreak) perBreak.textContent = fmt(n);
-    if (monthly) monthly.textContent = fmt(n * 4) + ' / month redirected';
+    if (monthly) monthly.textContent = fmt(n * 4) + ' saved per month';
     if (annual) annual.textContent = fmt(n * 48) + ' / yr';
   }
-  sweepBtns.forEach((btn) => btn.addEventListener('click', () => setPhoenixAmt(btn.dataset.phoenixAmt)));
+  sweepBtns.forEach((btn) => btn.addEventListener('click', () => setSavingsAmt(btn.dataset.savingsAmt)));
 
-  // On-Device Lumen Leak Report Engine
+  // On-Device Report Leak Report Engine
   const E = window.KysmacLeakEngine;
   if (!E) return;
 
@@ -208,7 +208,7 @@
     if (!curveSvg) return;
     const pts = analysis.curve || [];
     if (!pts.length) {
-      curveSvg.innerHTML = '<text x="270" y="85" text-anchor="middle" fill="#7F8799" font-size="12" font-family="JetBrains Mono">No trade points to plot</text>';
+      curveSvg.innerHTML = '<text x="270" y="85" text-anchor="middle" fill="#7F8799" font-size="12" font-family="JetBrains Mono">No trades to show on the chart</text>';
       return;
     }
     const W = 540, H = 165, padL = 12, padR = 12, padT = 22, padB = 22;
@@ -300,11 +300,11 @@
     currentReplay = E.replayRules(currentTrades, rules);
     if (replayVerdict && currentReplay) {
       replayVerdict.innerHTML =
-        '<strong>Historical Replay (On Your Loaded Data):</strong> '
+        '<strong>Test on your past trades:</strong> '
         + '<span class="mono" style="color:var(--brass);">' + E.formatInr(currentReplay.lossFromBlockedInr, false) + '</span> of loss came from '
         + '<span class="mono">' + currentReplay.blockedCount + '</span> trade(s) your rules would have blocked · '
         + 'Rule-kept rate: <span class="mono" style="color:var(--brass);">' + currentReplay.ruleKeptPct + '%</span>. '
-        + '<span style="color:var(--text-light-dim);">Illustrative historical replay only — not a prediction or return guarantee.</span>';
+        + '<span style="color:var(--text-light-dim);">This only tests past trades. It does not predict or promise future results.</span>';
     }
     if (receiptWrap && receiptWrap.classList.contains('open') && receiptCanvas) {
       E.renderDisciplineReceipt(receiptCanvas, currentAnalysis, currentReplay);
@@ -316,7 +316,7 @@
     try {
       const parsed = E.parseCsvText(csvText);
       if (!parsed || !parsed.rows || !parsed.rows.length) {
-        showErr('No data rows found in this CSV. Check that the file is a valid broker tradebook export.');
+        showErr('No trades were found in this file. Check that it is a CSV file downloaded from your broker.');
         return;
       }
       currentParsed = parsed;
@@ -335,7 +335,7 @@
       if (!trades.length) {
         if (toggleMapperBtn) toggleMapperBtn.style.display = 'inline-flex';
         if (mapperBox) mapperBox.classList.add('open');
-        showErr('Could not auto-detect your broker columns. Use the manual Column Mapper below — everything still stays on your device.');
+        showErr(window.KYSMAC_AI.fill('Stoiq could not recognise the columns in this file. Match the columns below. Your file still stays on your device.'));
         return;
       }
 
@@ -345,7 +345,7 @@
       currentAnalysis = E.analyzeTrades(trades);
       renderAnalysisAndReplay();
     } catch (err) {
-      showErr('Could not parse this CSV locally: ' + (err && err.message ? err.message : String(err)));
+      showErr('Could not read this file on your device: ' + (err && err.message ? err.message : String(err)));
     }
   }
 
@@ -355,7 +355,7 @@
       const file = fileInput.files && fileInput.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => loadCsvText(String(reader.result || ''), 'On-device · ' + file.name);
+      reader.onload = () => loadCsvText(String(reader.result || ''), 'On your device · ' + file.name);
       reader.readAsText(file);
     });
   }
@@ -372,14 +372,14 @@
       const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => loadCsvText(String(reader.result || ''), 'On-device · ' + file.name);
+      reader.onload = () => loadCsvText(String(reader.result || ''), 'On your device · ' + file.name);
       reader.readAsText(file);
     });
   }
 
   if (sampleBtn) {
     sampleBtn.addEventListener('click', () => {
-      loadCsvText(E.SAMPLE_ZERODHA_CSV, 'On-device · Illustrative Sample');
+      loadCsvText(E.SAMPLE_ZERODHA_CSV, 'On your device · Example data');
     });
   }
 
@@ -410,7 +410,7 @@
         ? E.buildTradesFromRoundTrips(currentParsed.rows, map)
         : E.buildTradesFromFills(currentParsed.rows, map);
       if (!trades.length) {
-        showErr('No valid trades matched that mapping. Double-check Symbol, Quantity, Price/P&L, and Timestamp columns.');
+        showErr('No valid trades were found. Check the name, quantity, price or profit/loss, and time columns.');
         return;
       }
       currentTrades = trades;
@@ -428,7 +428,7 @@
     previewReceiptBtn.addEventListener('click', () => {
       if (!currentAnalysis) return;
       const open = receiptWrap.classList.toggle('open');
-      previewReceiptBtn.textContent = open ? 'Hide Forge Receipt' : 'Preview Forge Receipt';
+      previewReceiptBtn.textContent = open ? 'Hide discipline score receipt' : 'Preview discipline score receipt';
       if (open) {
         E.renderDisciplineReceipt(receiptCanvas, currentAnalysis, currentReplay);
       }
@@ -440,7 +440,7 @@
       if (!currentAnalysis) return;
       E.renderDisciplineReceipt(receiptCanvas, currentAnalysis, currentReplay);
       const link = document.createElement('a');
-      link.download = 'kysmac-forge-receipt.png';
+      link.download = 'kysmac-discipline-receipt.png';
       link.href = receiptCanvas.toDataURL('image/png');
       link.click();
     });
@@ -453,5 +453,5 @@
   });
 
   // Initialise default sample on load
-  loadCsvText(E.SAMPLE_ZERODHA_CSV, 'On-device · Illustrative Sample');
+  loadCsvText(E.SAMPLE_ZERODHA_CSV, 'On your device · Example data');
 })();
