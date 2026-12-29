@@ -326,7 +326,7 @@
 
   function analyzeTrades(trades, cfg = {}) {
     if (!trades || !trades.length) {
-      throw new Error('No closed round-trip trades found in CSV. Check column mapping or ensure both buy and sell fills exist.');
+      throw new Error('No completed trades were found in this file. Check the columns and make sure it includes both buys and sells.');
     }
     const stackSeconds = cfg.stackSeconds ?? 5;
     const revengeMinutes = cfg.revengeMinutes ?? 10;
@@ -432,7 +432,7 @@
       }
     }
 
-    // Combine revenge + losing-streak + oversize after loss for the "Losing-Streak & Revenge Trades" bucket
+    // Combine revenge + losing-streak + oversize after loss for the "Trades after losing money" bucket
     const revengeCombinedIds = new Set([
       ...flags.revenge,
       ...flags.oversize_after_loss,
@@ -463,8 +463,8 @@
     const leaks = [
       {
         key: 'after_peak',
-        label: "Trading After Day's Peak",
-        description: 'Trades closed after each session reached its intraday P&L peak.',
+        label: "Trading after the day's best point",
+        description: 'Trades closed after you reached your best result for the day.',
         trades: afterPeakGroup.length,
         lossAmount: round2(-Math.abs(sumDailyGiveback || Math.max(0, peak - cum))),
         net: statsOf(afterPeakGroup).net,
@@ -472,7 +472,7 @@
       },
       {
         key: 'revenge',
-        label: 'Losing-Streak & Revenge Trades',
+        label: 'Trades after losing money',
         description: `Re-entries within ${revengeMinutes} min of a loss, size jumps after a loss, or trades placed during a 2+ losing streak.`,
         trades: revengeGroup.length,
         lossAmount: statsOf(revengeGroup).lossesOnly,
@@ -481,7 +481,7 @@
       },
       {
         key: 'stacking',
-        label: 'Rapid Order Stacking',
+        label: 'Too many quick trades',
         description: `Entries opened within ${stackSeconds} seconds of the previous entry.`,
         trades: stackingGroup.length,
         lossAmount: statsOf(stackingGroup).lossesOnly,
@@ -490,8 +490,8 @@
       },
       {
         key: 'cost_bleed',
-        label: 'Brokerage & Cost Drag',
-        description: 'Total recorded brokerage, charges, and fees across all fills.',
+        label: 'Broker and other fees',
+        description: 'All recorded fees for your trades.',
         trades: trades.length,
         lossAmount: round2(-Math.abs(summary.costs)),
         net: summary.costs,
@@ -502,7 +502,7 @@
         label: worstHours.length
           ? `Time-of-Day Leaks (${worstHours.map((h) => h.hour).join(', ')} IST)`
           : 'Time-of-Day Leaks',
-        description: 'Net loss concentrated in your lowest-performing IST trading hours.',
+        description: 'Losses during the hours when you did worst.',
         trades: worstHourTrades.length,
         lossAmount: round2(worstHours.reduce((s, h) => s + h.net, 0)),
         net: round2(worstHours.reduce((s, h) => s + h.net, 0)),
@@ -681,7 +681,7 @@
     ctx.fillText('KYSMAC', 132, 100);
     ctx.fillStyle = '#8A91A3';
     ctx.font = '500 12px "JetBrains Mono", monospace';
-    ctx.fillText('ANONYMISED DISCIPLINE RECEIPT', 132, 118);
+    ctx.fillText('DISCIPLINE SCORE RECEIPT', 132, 118);
 
     // Date pill
     ctx.fillStyle = 'rgba(212, 168, 83, 0.14)';
