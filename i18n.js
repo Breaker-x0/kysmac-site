@@ -4,7 +4,12 @@
   'use strict';
   const KEY = 'kysmac-language';
   const script = document.currentScript;
-  const dictionaryUrl = new URL('i18n-ta.js', script.src).href;
+  const LANGS = {
+    en: { name: 'English' },
+    ta: { name: 'தமிழ்', file: 'i18n-ta.js', global: 'KYSMAC_TA', block: 'ta' },
+  };
+  const LANG_CODES = Object.keys(LANGS);
+  const isTranslated = code => code !== 'en' && !!LANGS[code];
   let lang = 'en';
   let saved = null;
   let prompt = null;
@@ -21,7 +26,7 @@
   const norm = s => String(s).replace(/\s+/g, ' ').trim();
   try {
     const v = localStorage.getItem(KEY);
-    if (v === 'en' || v === 'ta') saved = v;
+    if (LANG_CODES.includes(v)) saved = v;
   } catch (_) {}
 
   function save(v) {
@@ -29,7 +34,7 @@
     try { localStorage.setItem(KEY, v); } catch (_) {}
   }
 
-  const patterns = [
+  const taPatterns = [
     [/^(\d{2}:\d{2}(?:–\d{2}:\d{2})?) IST$/, 'm', m => m[1] + ' இந்திய நேரம்'],
     [/^(\d+) entries in (\d+) min$/, 'm', m => m[2] + ' நிமிடங்களில் ' + m[1] + ' டிரேடுகள்'],
     [/^Peak (.+)$/, 'm', m => 'உச்சம் ' + m[1]],
@@ -50,8 +55,11 @@
     [/^(\d+) trades flagged \((\d+(?:\.\d+)?)% of sample\)$/, 'm', m => m[1] + ' டிரேடுகள் கண்டறியப்பட்டன (மாதிரியில் ' + m[2] + '%)']
   ];
 
+  let patterns = taPatterns;
+  const dictCache = {};
+
   function tr(value) {
-    if (lang !== 'ta') return String(value);
+    if (!isTranslated(lang)) return String(value);
     const key = norm(value);
     if (dict.has(key)) return dict.get(key);
     for (const [re, , fn] of patterns) {
@@ -97,7 +105,7 @@
       const old = rec[a];
       if (old && v === old.translated) v = old.original;
       delete rec[a];
-      const next = lang === 'ta' ? tr(v) : v;
+      const next = isTranslated(lang) ? tr(v) : v;
       if (el.getAttribute(a) !== next) el.setAttribute(a, next);
       if (next !== v) rec[a] = { original: v, translated: next };
     }
@@ -128,10 +136,20 @@
     const children = Array.from(el.childNodes);
     const elements = children.filter(n => n.nodeType === 1);
     if (elements.length !== 5 || !norm(strong.textContent).startsWith('Test on your past trades')) return null;
+    const tpl = replayTemplates[lang];
+    if (!tpl) return null;
     return {
-      template: '<0>உங்கள் பழைய டிரேடுகளின் சோதனை:</0> உங்கள் விதிகள் தடுத்திருக்கும் <2>' + elements[2].textContent + '</2> டிரேடுகளால் <1>' + elements[1].textContent + '</1> நஷ்டம் ஏற்பட்டது · விதிகளைக் கடைப்பிடித்த விகிதம்: <3>' + elements[3].textContent + '</3>. <4>' + tr(elements[4].textContent) + '</4>'
+      template: tpl
+        .replace('{blocked}', elements[2].textContent)
+        .replace('{loss}', elements[1].textContent)
+        .replace('{rate}', elements[3].textContent)
+        .replace('{note}', tr(elements[4].textContent))
     };
   }
+
+  const replayTemplates = {
+    ta: '<0>உங்கள் பழைய டிரேடுகளின் சோதனை:</0> உங்கள் விதிகள் தடுத்திருக்கும் <2>{blocked}</2> டிரேடுகளால் <1>{loss}</1> நஷ்டம் ஏற்பட்டது · விதிகளைக் கடைப்பிடித்த விகிதம்: <3>{rate}</3>. <4>{note}</4>'
+  };
 
   const knownBlocks = new Set();
   function restoreAll() {
@@ -162,14 +180,14 @@
     document.documentElement.lang = lang;
     if (document.title) {
       titleOriginal = document.title;
-      if (lang === 'ta') document.title = tr(titleOriginal);
+      if (isTranslated(lang)) document.title = tr(titleOriginal);
     }
 
     document.querySelectorAll('*').forEach(el => {
       if (!excluded(el)) translateAttrs(el);
     });
 
-    if (lang === 'ta') {
+    if (isTranslated(lang)) {
       const candidates = Array.from(document.body.querySelectorAll('h1,h2,h3,p,li,div,section,ul,td,th'));
       for (const el of candidates) {
         if (excluded(el)) continue;
@@ -216,31 +234,52 @@
     if (observer) observer.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   }
 
-  function loadTamil() {
-    if (dict.size) return Promise.resolve();
-    if (loading) return loading;
-    loading = new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = dictionaryUrl;
-      s.onload = () => {
-        const data = window.KYSMAC_TA;
-        if (!data) { reject(new Error('Tamil dictionary unavailable')); return; }
-        // Normalise keys in the same way as page text.
-        dict = new Map(Object.entries(data.text).map(([k, v]) => [norm(window.KYSMAC_AI.fill(k)), window.KYSMAC_AI.fill(v)]));
-        blockMap = new Map((data.blocks || []).map(b => [norm(window.KYSMAC_AI.fill(b.key)), window.KYSMAC_AI.fill(b.ta)]));
-        resolve();
+  function loadDict(code) {
+    if (dictCache[code]) return Promise.resolve(dictCache[code]);
+    const info = LANGS[code];
+    return new Promise((resolve, reject) => {
+      const el = document.createElement('script');
+      el.src = new URL(info.file, script.src).href;
+      el.onload = () => {
+        const data = window[info.global];
+        if (!data) { reject(new Error(code + ' dictionary unavailable')); return; }
+        const fill = v => window.KYSMAC_AI.fill(v);
+        const entry = {
+          dict: new Map(Object.entries(data.text).map(([k, v]) => [norm(fill(k)), fill(v)])),
+          blockMap: new Map((data.blocks || []).map(b => [norm(fill(b.key)), fill(b[info.block] || b.t || b.ta)])),
+          patterns: code === 'ta' ? taPatterns : compilePatterns(data.patterns || []),
+          replay: data.replay || null
+        };
+        if (entry.replay) replayTemplates[code] = fill(entry.replay);
+        dictCache[code] = entry;
+        resolve(entry);
       };
-      s.onerror = () => { s.remove(); loading = null; reject(new Error('Tamil dictionary unavailable')); };
-      document.head.appendChild(s);
+      el.onerror = () => { el.remove(); reject(new Error(code + ' dictionary unavailable')); };
+      document.head.appendChild(el);
     });
-    return loading;
+  }
+
+  function compilePatterns(list) {
+    // Each entry: [regex source, replacement template using $1..$9, optional list of group numbers to translate recursively]
+    return list.map(([src, tpl, groups]) => [new RegExp(src), null, m => {
+      return tpl.replace(/\$(\d)/g, (_, n) => {
+        const val = m[Number(n)] || '';
+        return groups && groups.includes(Number(n)) ? tr(val) : val;
+      });
+    }]);
   }
 
   async function choose(next, remember = true) {
-    if (next !== 'en' && next !== 'ta') return;
+    if (!LANG_CODES.includes(next)) return;
     const current = ++request;
     try {
-      if (next === 'ta') await loadTamil();
+      if (isTranslated(next)) {
+        const entry = await loadDict(next);
+        if (current !== request) return;
+        dict = entry.dict;
+        blockMap = entry.blockMap;
+        patterns = entry.patterns;
+      }
     } catch (_) {
       if (prompt) {
         const msg = prompt.querySelector('.lang-error');
@@ -271,11 +310,11 @@
     const sel = document.createElement('select');
     sel.className = 'lang-select';
     sel.setAttribute('aria-label', 'Language / மொழி');
-    [['en', 'English'], ['ta', 'தமிழ்']].forEach(([v, name]) => {
+    LANG_CODES.forEach(code => {
       const o = document.createElement('option');
-      o.value = v;
-      o.lang = v;
-      o.textContent = name;
+      o.value = code;
+      o.lang = code;
+      o.textContent = LANGS[code].name;
       sel.appendChild(o);
     });
     sel.value = lang;
@@ -289,14 +328,13 @@
     prompt.className = 'lang-prompt';
     prompt.setAttribute('translate', 'no');
     prompt.setAttribute('aria-label', 'Choose your language / உங்கள் மொழியைத் தேர்ந்தெடுங்கள்');
+    const buttons = LANG_CODES.map(code =>
+      '<button type="button" data-lang="' + code + '" lang="' + code + '">' + LANGS[code].name + '</button>').join('');
     prompt.innerHTML =
-      '<div class="lang-prompt-title"><span lang="en">Choose your language</span><span lang="ta">உங்கள் மொழியைத் தேர்ந்தெடுங்கள்</span></div>' +
-      '<div class="lang-prompt-actions">' +
-      '<button type="button" data-lang="en" lang="en">English</button>' +
-      '<button type="button" data-lang="ta" lang="ta">தமிழ்</button>' +
-      '</div>' +
-      '<div class="lang-prompt-note"><span lang="en">Change this anytime in the header or footer.</span></div>' +
-      '<div class="lang-error" role="alert" hidden>Could not load Tamil. Please try again.</div>';
+      '<div class="lang-prompt-title"><span lang="en">Choose your language</span></div>' +
+      '<div class="lang-prompt-actions">' + buttons + '</div>' +
+      '<div class="lang-prompt-note"><span lang="en">You can change this anytime from the language menu.</span></div>' +
+      '<div class="lang-error" role="alert" hidden>Could not load that language. Please try again.</div>';
     prompt.querySelectorAll('button[data-lang]').forEach(b => b.addEventListener('click', () => choose(b.dataset.lang)));
     document.body.appendChild(prompt);
   }
@@ -335,7 +373,7 @@
     footer.appendChild(makeSwitch('footer'));
 
     observer = new MutationObserver(records => {
-      if (lang !== 'ta') return;
+      if (!isTranslated(lang)) return;
       const relevant = records.some(r => {
         const el = r.target.nodeType === 1 ? r.target : r.target.parentElement;
         return el && !excluded(el);
@@ -351,7 +389,7 @@
   }
 
   window.addEventListener('storage', e => {
-    if (e.key === KEY && (e.newValue === 'en' || e.newValue === 'ta')) choose(e.newValue, false).then(() => {
+    if (e.key === KEY && LANG_CODES.includes(e.newValue)) choose(e.newValue, false).then(() => {
       saved = e.newValue;
       if (prompt) { prompt.remove(); prompt = null; }
     });
