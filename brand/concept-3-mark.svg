@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#091022"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" stroke="rgba(96,165,250,0.22)" stroke-width="1.5"/>
+  <!-- Left isometric ribbon -->
+  <path d="M17 16L25 12V52L17 48V16Z" fill="#F8FAFC"/>
+  <!-- Upper prism wing -->
+  <path d="M29 31L46 14L50 20L35 35L29 31Z" fill="#3B82F6"/>
+  <!-- Lower prism wing -->
+  <path d="M29 33L36 33L50 48L43 51L29 33Z" fill="#93C5FD"/>
+  <!-- Apex diamond -->
+  <path d="M29 22L33 18L37 22L33 26L29 22Z" fill="#60A5FA"/>
+</svg>

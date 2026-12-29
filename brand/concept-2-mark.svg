@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0F172A"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+  <!-- Five calibrated vertical bars -->
+  <rect x="15" y="29" width="4.8" height="14" rx="1.5" fill="#94A3B8"/>
+  <rect x="22.3" y="23" width="4.8" height="20" rx="1.5" fill="#CBD5E1"/>
+  <rect x="29.6" y="16" width="4.8" height="27" rx="1.5" fill="#F8FAFC"/>
+  <rect x="36.9" y="21" width="4.8" height="22" rx="1.5" fill="#CBD5E1"/>
+  <rect x="44.2" y="26" width="4.8" height="17" rx="1.5" fill="#10B981"/>
+  <!-- Hard risk floor line -->
+  <rect x="14" y="46" width="36" height="3.5" rx="1.75" fill="#10B981"/>
+</svg>

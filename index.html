@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kysmac — Keep the rules you set for your money</title>
+  <meta name="description" content="Kysmac Technologies builds capital discipline software for Indian traders and investors. Free Leak Report and session-adaptive Kysmac Guard through your own broker API. Not SEBI-registered." />
+  <meta property="og:title" content="Kysmac — Keep the rules you set for your money" />
+  <meta property="og:description" content="Diagnose where your trading P&L leaks in rupees and enforce your own stop-loss, trailing, and cooldown rules through your broker API." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-link" aria-label="Kysmac Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="#13161E"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+  <path d="M16 14H24V50H16V14Z" fill="#F7F6F2"/>
+  <path d="M27.5 31.2L43.5 14H52.5L35.2 32.5L27.5 31.2Z" fill="#D4A853"/>
+  <path d="M31.5 30.8L52.5 50H42.8L26.5 34.8L31.5 30.8Z" fill="#F7F6F2"/>
+  <rect x="16" y="46.5" width="8" height="3.5" fill="#D4A853"/>
+</svg>
+        <span class="brand-wordmark">KYSMAC</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#leak-report">Leak Report</a>
+        <a href="#onboarding">Get Started</a>
+        <a href="#guard">Guard</a>
+        <a href="#security">Security</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#waitlist" class="btn btn-primary btn-sm">Early Access</a>
+        <button id="menuBtn" class="menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="#leak-report">Leak Report</a>
+      <a href="#onboarding">Get Started</a>
+      <a href="#guard">Kysmac Guard</a>
+      <a href="#security">Your Account Stays Yours</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#waitlist" style="color: var(--brass); font-weight: 700;">Join Early Access →</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="eyebrow-dot"></span>
+            CAPITAL DISCIPLINE · INDIA
+          </div>
+          <h1>Keep the rules you set for your <span class="accent">money</span>.</h1>
+          <p class="hero-sub">
+            Most Indian F&amp;O traders don't blow up because their setup was wrong. They lose in the 45 minutes after they break their own rules. Kysmac shows you the exact rupees lost to each habit — and enforces your limits automatically through your own broker API.
+          </p>
+          <div class="hero-ctas">
+            <a href="#waitlist" class="btn btn-primary btn-lg">Join Early Access</a>
+            <a href="#leak-report" class="btn btn-ghost btn-lg">See Illustrative Leak Report</a>
+          </div>
+          <div class="hero-trust">
+            <span>Not SEBI-registered</span>
+            <span>Zero tips or trade signals</span>
+            <span>Your broker, your rules</span>
+            <span>Udyam: UDYAM-TN-13-0045431</span>
+          </div>
+        </div>
+
+        <!-- Flagship Product Showcase (Illustrative Sample Data in INR) -->
+        <div id="leak-report" class="showcase-wrap">
+          <div class="showcase" role="region" aria-label="Illustrative Kysmac product preview">
+            <div class="showcase-bar">
+              <div class="showcase-dots" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+              <div class="showcase-tabs" role="tablist">
+                <button class="tab-btn active" role="tab" aria-selected="true" data-tab-target="leak">Leak Report</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab-target="guard">Guard Engine</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab-target="proof">Monthly Proof</button>
+              </div>
+              <div class="sample-badge">Illustrative Example · Sample Data</div>
+            </div>
+
+            <div class="showcase-body">
+              <!-- Tab 1: Leak Report -->
+              <div class="tab-panel active" data-tab-panel="leak">
+                <div class="report-grid">
+                  <div class="chart-card">
+                    <div class="kpi-strip">
+                      <div class="kpi-box">
+                        <div class="kpi-label">Intraday Peak</div>
+                        <div class="kpi-val pos num">+₹1,84,500</div>
+                      </div>
+                      <div class="kpi-box">
+                        <div class="kpi-label">Actual Net P&amp;L</div>
+                        <div class="kpi-val neg num">-₹39,600</div>
+                      </div>
+                      <div class="kpi-box">
+                        <div class="kpi-label">Rule-Protected</div>
+                        <div class="kpi-val brass num">+₹1,28,400</div>
+                      </div>
+                    </div>
+
+                    <div class="chart-legend">
+                      <span class="legend-item"><span class="leg-line" style="background:#EF4444;"></span>Actual Net Equity (Nifty &amp; Bank Nifty F&amp;O)</span>
+                      <span class="legend-item"><span class="leg-line" style="background:#D4A853;"></span>With Daily Stop &amp; Cooldown Enforced</span>
+                    </div>
+
+                    <!-- Custom Precision SVG Equity Curve -->
+                    <svg viewBox="0 0 640 230" width="100%" aria-label="Illustrative equity curve comparing actual net PnL versus rule-protected PnL in rupees">
+                      <defs>
+                        <linearGradient id="goldFill" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#D4A853" stop-opacity="0.22"/>
+                          <stop offset="100%" stop-color="#D4A853" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <!-- Grid lines -->
+                      <line x1="48" y1="26" x2="624" y2="26" stroke="rgba(255,255,255,0.06)" />
+                      <line x1="48" y1="78" x2="624" y2="78" stroke="rgba(255,255,255,0.06)" />
+                      <line x1="48" y1="130" x2="624" y2="130" stroke="rgba(255,255,255,0.14)" stroke-dasharray="4 4" />
+                      <line x1="48" y1="182" x2="624" y2="182" stroke="rgba(255,255,255,0.06)" />
+
+                      <!-- Y-Axis Labels (INR) -->
+                      <text x="40" y="30" fill="#6C7385" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end">+₹2L</text>
+                      <text x="40" y="82" fill="#6C7385" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end">+₹1L</text>
+                      <text x="40" y="134" fill="#9CA3B3" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end">₹0</text>
+                      <text x="40" y="186" fill="#6C7385" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end">-₹1L</text>
+
+                      <!-- Protected Area Fill -->
+                      <path d="M56 130 L120 112 L185 88 L250 74 L310 42 L370 58 L440 60 L510 56 L580 58 L618 61 L618 130 Z" fill="url(#goldFill)" />
+
+                      <!-- Protected Line (Brass) -->
+                      <path d="M56 130 L120 112 L185 88 L250 74 L310 42 L370 58 L440 60 L510 56 L580 58 L618 61" fill="none" stroke="#D4A853" stroke-width="2.5" stroke-dasharray="6 4" />
+
+                      <!-- Actual Curve (Red after peak) -->
+                      <path d="M56 130 L120 112 L185 88 L250 74 L310 42" fill="none" stroke="#22C55E" stroke-width="2.5" />
+                      <path d="M310 42 L355 76 L405 94 L455 128 L510 144 L565 162 L618 156" fill="none" stroke="#EF4444" stroke-width="2.5" />
+
+                      <!-- Peak Callout Dot -->
+                      <circle cx="310" cy="42" r="5" fill="#D4A853" stroke="#090A0D" stroke-width="2" />
+                      <rect x="234" y="10" width="154" height="22" rx="6" fill="#1C202B" stroke="rgba(212,168,83,0.4)" />
+                      <text x="311" y="25" fill="#F7F6F2" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">Peak +₹1,84,500</text>
+
+                      <!-- X-Axis Labels -->
+                      <text x="56" y="212" fill="#6C7385" font-family="JetBrains Mono, monospace" font-size="10">Day 1</text>
+                      <text x="195" y="212" fill="#6C7385" font-family="JetBrains Mono, monospace" font-size="10">Day 7</text>
+                      <text x="310" y="212" fill="#D4A853" font-family="JetBrains Mono, monospace" font-size="10">Peak Day</text>
+                      <text x="465" y="212" fill="#6C7385" font-family="JetBrains Mono, monospace" font-size="10">Day 16</text>
+                      <text x="595" y="212" fill="#6C7385" font-family="JetBrains Mono, monospace" font-size="10">Day 22</text>
+                    </svg>
+                    <p style="font-size:12px;color:var(--text-light-dim);margin:8px 0 0;">
+                      Illustrative 22-session NSE F&amp;O sample tradebook. Actual user reports are generated strictly from your uploaded CSV.
+                    </p>
+                  </div>
+
+                  <div class="leaks-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <h3 style="font-size:16px;font-weight:700;">4 Behavioural Leaks Detected</h3>
+                      <span class="mono" style="font-size:11px;color:var(--text-light-dim);">SAMPLE CSV</span>
+                    </div>
+                    <div class="leak-list">
+                      <div class="leak-row">
+                        <div class="leak-top">
+                          <span class="leak-name">1. Post-Peak Giveback</span>
+                          <span class="leak-amt">-₹94,200</span>
+                        </div>
+                        <div class="leak-desc">18 sessions traded past daily peak without a trailing profit lock.</div>
+                        <div class="leak-bar-track"><div class="leak-bar-fill" style="width:88%;"></div></div>
+                      </div>
+                      <div class="leak-row">
+                        <div class="leak-top">
+                          <span class="leak-name">2. Margin Stop-Outs</span>
+                          <span class="leak-amt">-₹61,400</span>
+                        </div>
+                        <div class="leak-desc">9 forced broker square-offs on expiry volatility without hard SL.</div>
+                        <div class="leak-bar-track"><div class="leak-bar-fill" style="width:62%;"></div></div>
+                      </div>
+                      <div class="leak-row">
+                        <div class="leak-top">
+                          <span class="leak-name">3. Rapid Order Stacking</span>
+                          <span class="leak-amt">-₹38,900</span>
+                        </div>
+                        <div class="leak-desc">64 revenge entries placed within 15 seconds of a losing Bank Nifty leg.</div>
+                        <div class="leak-bar-track"><div class="leak-bar-fill" style="width:41%;"></div></div>
+                      </div>
+                      <div class="leak-row">
+                        <div class="leak-top">
+                          <span class="leak-name">4. Brokerage &amp; Cost Drag</span>
+                          <span class="leak-amt">-₹29,600</span>
+                        </div>
+                        <div class="leak-desc">STT, exchange fees &amp; slippage from mid-day chop overtrading.</div>
+                        <div class="leak-bar-track"><div class="leak-bar-fill" style="width:31%;"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 2: Guard Engine -->
+              <div class="tab-panel" data-tab-panel="guard">
+                <div class="guard-grid">
+                  <div class="chart-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                      <h3 style="font-size:16px;">Active Trader Ruleset</h3>
+                      <span class="status-chip">GUARD ARMED</span>
+                    </div>
+                    <div class="rule-item">
+                      <div>
+                        <div class="rule-title">Auto Stop-Loss &amp; Smart Trailing</div>
+                        <div class="rule-sub">Session-adaptive ATR buffer · Nifty &amp; Bank Nifty Options</div>
+                      </div>
+                      <span class="status-chip">ACTIVE</span>
+                    </div>
+                    <div class="rule-item">
+                      <div>
+                        <div class="rule-title">Daily Max Loss Cap</div>
+                        <div class="rule-sub">Hard cutoff at ₹12,000 net realized + MTM</div>
+                      </div>
+                      <span class="status-chip brass">₹12,000</span>
+                    </div>
+                    <div class="rule-item">
+                      <div>
+                        <div class="rule-title">Lot &amp; Exposure Cap</div>
+                        <div class="rule-sub">Max 4 lots per leg · Blocks sudden size doubling</div>
+                      </div>
+                      <span class="status-chip">4 LOTS MAX</span>
+                    </div>
+                    <div class="rule-item">
+                      <div>
+                        <div class="rule-title">Post-Loss Cooldown</div>
+                        <div class="rule-sub">20-minute pause after 2 consecutive red trades</div>
+                      </div>
+                      <span class="status-chip">20 MIN</span>
+                    </div>
+                  </div>
+
+                  <div class="leaks-card">
+                    <h3 style="font-size:16px;margin-bottom:4px;">Illustrative Activity Log</h3>
+                    <p style="font-size:12px;color:var(--text-light-dim);margin:0;">Every action recorded in your user-accessible audit trail.</p>
+                    <div class="log-feed">
+                      <div class="log-entry">
+                        <span class="log-time">09:24:11 IST</span>
+                        <strong>Auto SL placed</strong> on NIFTY 24500 CE (2 lots) · Opening volatility buffer 1.8× ATR.
+                      </div>
+                      <div class="log-entry">
+                        <span class="log-time">10:41:03 IST</span>
+                        <strong>Smart Trail updated</strong> SL moved to breakeven +₹3,400 locked on morning trend move.
+                      </div>
+                      <div class="log-entry">
+                        <span class="log-time">12:08:52 IST</span>
+                        <strong>No-Trade Window active</strong> (11:30–13:30 IST). Mid-day chop protection engaged.
+                      </div>
+                      <div class="log-entry">
+                        <span class="log-time">14:46:19 IST</span>
+                        <strong>Cooldown triggered</strong> after 2 consecutive losses on BANKNIFTY expiry leg.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3: Monthly Proof -->
+              <div class="tab-panel" data-tab-panel="proof">
+                <div class="proof-grid">
+                  <div class="proof-card">
+                    <div class="kpi-label">Kysmac Guard Fee</div>
+                    <div class="proof-big num">₹499</div>
+                    <p style="font-size:13px;color:var(--text-light-muted);margin:0;">Flat monthly subscription. Zero profit-sharing, zero brokerage cut.</p>
+                  </div>
+                  <div class="proof-card highlight">
+                    <div class="kpi-label" style="color:var(--brass);">Documented Bleed Prevented</div>
+                    <div class="proof-big num" style="color:var(--green);">₹18,400</div>
+                    <p style="font-size:13px;color:var(--text-light-muted);margin:0;">Illustrative monthly sum of prevented post-cap &amp; unstopped loss events.</p>
+                  </div>
+                  <div class="proof-card">
+                    <div class="kpi-label">Guarantee Verdict</div>
+                    <div class="proof-big num" style="color:var(--brass);">36.8×</div>
+                    <p style="font-size:13px;color:var(--text-light-muted);margin:0;">Savings beat ₹499 fee. Whenever they don't, your next month is automatically ₹0.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Problem / SEBI Study -->
+    <section class="section-light">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>THE REALITY IN INDIAN F&amp;O</div>
+        <h2 class="h2">Strategies rarely fail first. Discipline fails first.</h2>
+        <p class="lead">
+          Nearly every active trader starts the morning with a written stop-loss and a daily limit. Almost nobody keeps it when a Nifty option moves against them on expiry afternoon.
+        </p>
+
+        <div class="sebi-banner">
+          <div>
+            <div class="eyebrow" style="color:var(--brass);margin-bottom:10px;">SEBI STUDY · FY22 – FY24</div>
+            <h3 style="font-size:clamp(22px,3vw,30px);line-height:1.2;margin-bottom:12px;">
+              Individual traders lost over ₹1.8 lakh crore in three years.
+            </h3>
+            <p style="font-size:14.5px;color:var(--text-light-muted);margin:0;">
+              According to SEBI's study of individual traders in equity F&amp;O across FY22–FY24, about 93% of individual traders incurred net losses, with transaction costs and overtrading compounding behavioural drawdowns.
+            </p>
+          </div>
+          <div class="sebi-stats">
+            <div class="sebi-stat-box">
+              <div class="sebi-num num">93%</div>
+              <div class="sebi-lbl">of individual Indian F&amp;O traders lost money (FY22–24, SEBI study)</div>
+            </div>
+            <div class="sebi-stat-box">
+              <div class="sebi-num num">₹1.8L Cr+</div>
+              <div class="sebi-lbl">aggregate losses incurred by individual F&amp;O traders in FY22–24</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-3">
+          <div class="light-card">
+            <div class="card-num">01 / MORNING CLARITY</div>
+            <h3>You already know your rules at 9:00 AM.</h3>
+            <p>Before the bell, you know your maximum daily loss in rupees, your lot cap, and the midday chop hours you shouldn't touch.</p>
+          </div>
+          <div class="light-card">
+            <div class="card-num">02 / AFTERNOON COLLAPSE</div>
+            <h3>Willpower breaks at 2:15 PM.</h3>
+            <p>One bad fill on Bank Nifty triggers revenge sizing, removed stop-losses, and rapid order stacking that erases three weeks of clean work.</p>
+          </div>
+          <div class="light-card">
+            <div class="card-num">03 / ALIGNED INCENTIVES</div>
+            <h3>Brokers earn when you overtrade. We don't.</h3>
+            <p>Kysmac earns a flat ₹499/month only when our software helps you keep the boundaries you set for yourself. No signals, no commissions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Effortless 3-Step Onboarding + UI Mock -->
+    <section id="onboarding" class="section-carbon">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>EFFORTLESS ONBOARDING</div>
+        <h2 class="h2">Live in under two minutes. Zero coding, zero friction.</h2>
+        <p class="lead">
+          Start with a free CSV Leak Report to see where your rupees bleed, or connect your broker API directly and let Kysmac Guard protect every session automatically.
+        </p>
+
+        <div class="onboarding-grid">
+          <div class="step-list" role="tablist" aria-label="Onboarding steps">
+            <button class="step-item active" data-onboard-step="1">
+              <div class="step-head">
+                <span class="step-badge">01</span>
+                <h3>Connect your broker API</h3>
+              </div>
+              <p>Sign in directly on your broker's official login page. Planned integrations: Zerodha, Upstox, Kotak Neo, Angel One, and Dhan (coming soon).</p>
+            </button>
+
+            <button class="step-item" data-onboard-step="2">
+              <div class="step-head">
+                <span class="step-badge">02</span>
+                <h3>Set or accept your rules</h3>
+              </div>
+              <p>Import recommended limits straight from your Leak Report, or dial in your own Auto Stop-Loss, Auto Take-Profit, Smart Trailing, lot cap, and daily loss ceiling in ₹.</p>
+            </button>
+
+            <button class="step-item" data-onboard-step="3">
+              <div class="step-head">
+                <span class="step-badge">03</span>
+                <h3>Guard runs automatically</h3>
+              </div>
+              <p>Trade normally on your broker terminal. Kysmac runs silently in the background, attaching protective orders and enforcing your rules without getting in your way.</p>
+            </button>
+          </div>
+
+          <!-- Interactive Onboarding UI Mock -->
+          <div class="onboard-mock" aria-label="Illustrative onboarding interface preview">
+            <div class="mock-topbar">
+              <span class="mono" style="font-size:12px;color:var(--brass);">KYSMAC SETUP WIZARD</span>
+              <span class="sample-badge">UI Preview</span>
+            </div>
+
+            <!-- Step 1 View -->
+            <div data-onboard-view="1">
+              <h3 style="font-size:18px;margin-bottom:6px;">Step 1 of 3 · Select Your Indian Broker</h3>
+              <p style="font-size:13.5px;color:var(--text-light-muted);margin:0;">You authenticate on your broker's own page. Kysmac never sees your password.</p>
+              <div class="broker-pills">
+                <span class="broker-pill selected">Zerodha <small>API</small></span>
+                <span class="broker-pill">Upstox <small>API</small></span>
+                <span class="broker-pill">Kotak Neo <small>API</small></span>
+                <span class="broker-pill">Angel One <small>Coming soon</small></span>
+                <span class="broker-pill">Dhan <small>Coming soon</small></span>
+              </div>
+              <div class="rule-item">
+                <div>
+                  <div class="rule-title">Token Scope: Protective Orders Only</div>
+                  <div class="rule-sub">Daily expiring OAuth token · No fund withdrawal permission</div>
+                </div>
+                <span class="status-chip">VERIFIED</span>
+              </div>
+            </div>
+
+            <!-- Step 2 View -->
+            <div data-onboard-view="2" style="display:none;">
+              <h3 style="font-size:18px;margin-bottom:6px;">Step 2 of 3 · Confirm Your Protection Rules</h3>
+              <p style="font-size:13.5px;color:var(--text-light-muted);margin:0 0 14px;">Pre-filled from your Leak Report or customized by you. You stay in control.</p>
+              <div class="rule-item">
+                <div>
+                  <div class="rule-title">Auto Stop-Loss &amp; Smart Trailing</div>
+                  <div class="rule-sub">Session-adaptive volatility mode (NSE 09:15–15:30 IST)</div>
+                </div>
+                <span class="status-chip">ON</span>
+              </div>
+              <div class="rule-item">
+                <div>
+                  <div class="rule-title">Daily Max Loss Limit</div>
+                  <div class="rule-sub">Auto-lock new entries once MTM + realized hits limit</div>
+                </div>
+                <span class="status-chip brass">₹10,000</span>
+              </div>
+              <div class="rule-item">
+                <div>
+                  <div class="rule-title">Post-Loss Cooldown</div>
+                  <div class="rule-sub">Pause 15 mins after 2 consecutive losing trades</div>
+                </div>
+                <span class="status-chip">ON</span>
+              </div>
+            </div>
+
+            <!-- Step 3 View -->
+            <div data-onboard-view="3" style="display:none;">
+              <h3 style="font-size:18px;margin-bottom:6px;">Step 3 of 3 · Guard Armed for NSE Session</h3>
+              <p style="font-size:13.5px;color:var(--text-light-muted);margin:0 0 14px;">Open your broker app and trade normally. Guard watches every fill in real time.</p>
+              <div class="rule-item" style="border-color:rgba(34,197,94,0.35);background:rgba(34,197,94,0.06);">
+                <div>
+                  <div class="rule-title" style="color:var(--green);">Protection Engine Running</div>
+                  <div class="rule-sub">Monitoring Nifty 50 &amp; Bank Nifty positions · Audit log live</div>
+                </div>
+                <span class="status-chip">LIVE</span>
+              </div>
+              <div class="log-entry" style="margin-top:12px;">
+                <span class="log-time">09:15:00 IST</span>
+                <strong>Session Ready.</strong> Daily cap ₹10,000 · Auto SL/TP armed · One-click disconnect available anytime.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kysmac Guard & Session-Adaptive Volatility Engine -->
+    <section id="guard" class="section-dark">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>KYSMAC GUARD · SESSION-ADAPTIVE PROTECTION</div>
+        <h2 class="h2">Stops and trails that adapt to Indian market sessions — not rigid fixed points.</h2>
+        <p class="lead">
+          A 15-point stop on Nifty options behaves completely differently at 9:18 AM open, 12:15 PM midday chop, and 3:05 PM expiry gamma. Kysmac Guard adjusts your trader-configured Auto Stop-Loss, Auto Take-Profit, and Smart Trailing to each session's live volatility and liquidity.
+        </p>
+
+        <!-- Interactive Indian Session Timeline Visual -->
+        <div class="session-panel" aria-label="Indian market session adaptive protection timeline">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+            <span class="mono" style="font-size:12px;color:var(--text-light-muted);">SELECT INDIAN MARKET SESSION (IST)</span>
+            <span id="sVolTag" class="sample-badge">HIGH VOLATILITY · SPIKE FILTER ON</span>
+          </div>
+
+          <div class="session-tabs" role="tablist">
+            <button class="session-btn active" data-session="open">09:15 Open</button>
+            <button class="session-btn" data-session="morning">09:45–11:30 Morning</button>
+            <button class="session-btn" data-session="midday">11:30–13:30 Mid-Day</button>
+            <button class="session-btn" data-session="close">14:30–15:30 Close &amp; Expiry</button>
+            <button class="session-btn" data-session="mcx">17:00–23:30 MCX Evening</button>
+          </div>
+
+          <div class="session-detail-grid">
+            <div>
+              <div id="sWindow" class="mono" style="font-size:13px;color:var(--brass);margin-bottom:6px;">09:15 – 09:45 IST · NSE Opening Volatility</div>
+              <div id="sInstrument" style="font-size:13px;color:var(--text-light-dim);margin-bottom:12px;">Nifty 50 &amp; Bank Nifty Options / NSE F&amp;O</div>
+              <p id="sSummary" style="font-size:14.5px;color:var(--text-light-muted);margin:0;line-height:1.65;">
+                Opening auctions carry wide bid-ask spreads and sudden 30–60 second wicks. Fixed tight stops get hunted immediately. Guard widens your initial stop buffer using live opening ATR and switches to normal trailing once liquidity settles.
+              </p>
+            </div>
+
+            <div class="timeline-bars">
+              <div class="tbar-row">
+                <span class="mono" style="color:var(--text-light-muted);">Auto SL Band</span>
+                <div class="tbar-track"><div id="barSL" class="tbar-fill" style="width:82%;"></div></div>
+                <span id="valSL" class="mono" style="text-align:right;color:var(--text-light);">1.8× ATR</span>
+              </div>
+              <div class="tbar-row">
+                <span class="mono" style="color:var(--text-light-muted);">Auto TP Target</span>
+                <div class="tbar-track"><div id="barTP" class="tbar-fill" style="width:70%;background:linear-gradient(90deg,#16A34A,#4ADE80);"></div></div>
+                <span id="valTP" class="mono" style="text-align:right;color:var(--text-light);">Scaled TP</span>
+              </div>
+              <div class="tbar-row">
+                <span class="mono" style="color:var(--text-light-muted);">Smart Trail</span>
+                <div class="tbar-track"><div id="barTrail" class="tbar-fill" style="width:40%;background:linear-gradient(90deg,#60A5FA,#93C5FD);"></div></div>
+                <span id="valTrail" class="mono" style="text-align:right;color:var(--text-light);">Delayed 3m</span>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--text-light-dim);margin:18px 0 0;padding-top:14px;border-top:1px solid var(--border-dark);">
+            Compliance note: Auto Stop-Loss, Auto Take-Profit, and Smart Trailing are strictly risk-protection tools configured by the trader. Kysmac never generates entry signals, stock picks, or investment advice.
+          </p>
+        </div>
+
+        <!-- 6 Guard Feature Cards -->
+        <div class="bento-grid">
+          <div class="dark-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Auto Stop-Loss</h3>
+            <p>Attaches a broker-side protective stop immediately on every new NSE F&amp;O or equity position, sized to current session volatility instead of a blind fixed point count.</p>
+          </div>
+
+          <div class="dark-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <h3>Auto Take-Profit</h3>
+            <p>Stages your predefined profit targets automatically so winning Nifty or Bank Nifty trades actually book gains instead of round-tripping back to red.</p>
+          </div>
+
+          <div class="dark-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+            </div>
+            <h3>Smart Trailing</h3>
+            <p>Trails your stop using live liquidity and volatility width — breathing during morning trends and tightening rapidly during expiry closing swings.</p>
+          </div>
+
+          <div class="dark-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Daily Loss Cap &amp; Lot Limits</h3>
+            <p>Set a hard rupee loss ceiling (e.g., ₹10,000/day) and maximum lot size. Stops revenge sizing dead in its tracks before one bad hour ruins your month.</p>
+          </div>
+
+          <div class="dark-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Post-Loss Cooldown</h3>
+            <p>Automatically pauses new risk after consecutive losing trades or rapid-fire order stacking so your head clears before the next click.</p>
+          </div>
+
+          <div class="dark-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3>No-Trade Hours</h3>
+            <p>Block out your historically worst trading windows (such as 11:30–13:30 IST mid-day chop) based on your own Leak Report heatmap.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security: Your Account Stays Yours -->
+    <section id="security" class="section-light">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>ARCHITECTURE &amp; SECURITY</div>
+        <h2 class="h2">Your account stays yours.</h2>
+        <p class="lead">
+          We don't ask for blind trust or flash meaningless badges. Kysmac is designed from the ground up with strict technical boundaries around your broker account.
+        </p>
+
+        <div class="security-grid">
+          <div class="sec-card">
+            <div class="card-num">01 / ZERO PASSWORD ACCESS</div>
+            <h3>Log in on your broker's own page</h3>
+            <p>Authentication happens directly on your broker's official OAuth screen. Kysmac never sees, touches, or stores your broker password, PIN, or TOTP.</p>
+          </div>
+
+          <div class="sec-card">
+            <div class="card-num">02 / DAILY EXPIRING TOKENS</div>
+            <h3>Limited, encrypted access token</h3>
+            <p>We only hold a scoped broker API access token encrypted at rest, which expires automatically every trading day under Indian exchange rules.</p>
+          </div>
+
+          <div class="sec-card">
+            <div class="card-num">03 / NO WITHDRAWALS EVER</div>
+            <h3>Protective orders only</h3>
+            <p>Guard can only read positions and place or modify protective stop-loss and target orders. It has zero permission to withdraw funds or transfer securities.</p>
+          </div>
+
+          <div class="sec-card">
+            <div class="card-num">04 / ISOLATED KEYS</div>
+            <h3>Per-user encryption key</h3>
+            <p>Every user's token and trade telemetry is encrypted with their own isolated encryption key — never pooled under one shared static secret.</p>
+          </div>
+
+          <div class="sec-card">
+            <div class="card-num">05 / TOTAL CONTROL</div>
+            <h3>Full activity log &amp; one-click disconnect</h3>
+            <p>Inspect every rule check and order modification in a timestamped activity log, and revoke Kysmac's access in one click whenever you choose.</p>
+          </div>
+
+          <div class="sec-card wide">
+            <div class="card-num" style="color:var(--brass);">HONEST DISCLOSURE</div>
+            <h3>No fake badges</h3>
+            <p>We do not claim ISO, SOC2, or regulatory certifications we do not hold. As an early-stage Indian technology proprietorship, we earn trust through minimal permissions, readable logs, and radical transparency.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing & Guarantee -->
+    <section id="pricing" class="section-dark">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>SIMPLE PRICING</div>
+        <h2 class="h2">Diagnose for free. Pay only when Guard earns its keep.</h2>
+        <p class="lead">
+          No hidden tiers, no percentage of your capital, no brokerage kickbacks.
+        </p>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <div class="eyebrow" style="margin-bottom:8px;">START HERE</div>
+              <h3 style="font-size:24px;">Leak Report</h3>
+              <div class="price-amount num">₹0 <span class="price-period">/ forever</span></div>
+              <p style="font-size:14px;color:var(--text-light-muted);">Upload a CSV tradebook export and see where your rupees leak in seconds.</p>
+              <ul class="check-list">
+                <li>Post-peak giveback &amp; equity curve breakdown in ₹</li>
+                <li>Margin stop-out &amp; rapid order stacking detection</li>
+                <li>Brokerage, STT &amp; cost-drag calculation</li>
+                <li>Worst-hour IST heatmap across your sessions</li>
+                <li>3 personalized rule suggestions — no broker login needed</li>
+              </ul>
+            </div>
+            <a href="#waitlist" class="btn btn-ghost btn-lg" style="width:100%;">Request Free Leak Report</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <div class="eyebrow" style="margin-bottom:8px;">AUTOMATED ENFORCEMENT</div>
+              <h3 style="font-size:24px;">Kysmac Guard</h3>
+              <div class="price-amount num">₹499 <span class="price-period">/ month</span></div>
+              <p style="font-size:14px;color:var(--text-light-muted);">Real-time broker API protection that enforces the rules you set for yourself.</p>
+              <ul class="check-list">
+                <li>Session-adaptive Auto Stop-Loss, Auto TP &amp; Smart Trailing</li>
+                <li>Hard daily loss cap (₹) &amp; lot exposure limits</li>
+                <li>Automatic post-loss cooldown &amp; no-trade hours</li>
+                <li>Per-user encrypted daily token &amp; one-click disconnect</li>
+                <li>Full monthly proof statement &amp; timestamped activity log</li>
+              </ul>
+              <div class="guarantee-box">
+                <strong>The Proof Guarantee:</strong> Every month you receive an auditable proof statement. If the documented savings from blocked rule-breaks don't beat your ₹499 fee, your next month is free.
+              </div>
+            </div>
+            <a href="#waitlist" class="btn btn-primary btn-lg" style="width:100%;">Join Guard Early Access</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phase 2: Investing Behaviour -->
+    <section class="section-carbon">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>PHASE 2 · ON THE ROADMAP</div>
+        <h2 class="h2">Next: Behavioural protection for long-term Indian investors.</h2>
+        <p class="lead">
+          Wealth isn't only lost in F&amp;O. Long-term mutual fund and equity investors lose lakhs quietly through emotional decisions. Phase 2 brings read-only consolidated account statement (CAS) checks — without ever picking a stock or fund.
+        </p>
+
+        <div class="bento-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+          <div class="dark-card">
+            <div class="card-num" style="color:var(--brass);">CHECK 01</div>
+            <h3>Stopped SIPs</h3>
+            <p>Flags when market dips cause you to pause systematic investments right when rupee-cost averaging matters most.</p>
+          </div>
+          <div class="dark-card">
+            <div class="card-num" style="color:var(--brass);">CHECK 02</div>
+            <h3>Panic Redemptions</h3>
+            <p>Introduces an optional 24-hour cooling-off check before impulsive redemptions during sharp Nifty drawdowns.</p>
+          </div>
+          <div class="dark-card">
+            <div class="card-num" style="color:var(--brass);">CHECK 03</div>
+            <h3>Concentration Risk</h3>
+            <p>Highlights when a single sector or stock silently grows beyond the personal allocation cap you set.</p>
+          </div>
+          <div class="dark-card">
+            <div class="card-num" style="color:var(--brass);">CHECK 04</div>
+            <h3>Hidden Fund Overlap</h3>
+            <p>Shows when 5 different mutual funds in your portfolio actually hold the exact same top NSE stocks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Don't Do -->
+    <section class="section-light">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>CLEAR BOUNDARIES</div>
+        <h2 class="h2">What we don't do.</h2>
+        <p class="lead">
+          Indian fintech is full of grey-area promises. Here is where Kysmac draws a hard line.
+        </p>
+
+        <div class="dont-grid">
+          <div class="dont-item">
+            <span class="dont-x" aria-hidden="true">✕</span>
+            <div>
+              <h4>No SEBI-registered advice</h4>
+              <p>Kysmac Technologies is a software tool, not a SEBI-registered Investment Adviser (IA) or Research Analyst (RA).</p>
+            </div>
+          </div>
+          <div class="dont-item">
+            <span class="dont-x" aria-hidden="true">✕</span>
+            <div>
+              <h4>No tips, calls, or signals</h4>
+              <p>We never tell you what to buy, sell, or hold — in Nifty, Bank Nifty, stocks, or mutual funds.</p>
+            </div>
+          </div>
+          <div class="dont-item">
+            <span class="dont-x" aria-hidden="true">✕</span>
+            <div>
+              <h4>No profit or return claims</h4>
+              <p>Discipline reduces preventable self-inflicted losses, but market risk always remains yours.</p>
+            </div>
+          </div>
+          <div class="dont-item">
+            <span class="dont-x" aria-hidden="true">✕</span>
+            <div>
+              <h4>No fund or stock picking</h4>
+              <p>Even in Phase 2 investing checks, we analyze your behaviour and overlap — never rank or recommend funds.</p>
+            </div>
+          </div>
+          <div class="dont-item">
+            <span class="dont-x" aria-hidden="true">✕</span>
+            <div>
+              <h4>No custody of money</h4>
+              <p>Your capital stays 100% with your Indian broker. We never accept deposits or touch fund transfers.</p>
+            </div>
+          </div>
+          <div class="dont-item">
+            <span class="dont-x" aria-hidden="true">✕</span>
+            <div>
+              <h4>No fake social proof</h4>
+              <p>No invented testimonials, inflated user counts, or unauthorized broker logos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-dark">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>QUESTIONS</div>
+        <h2 class="h2">Straight answers.</h2>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q" aria-expanded="true">
+              <span>Is Kysmac SEBI-registered?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              No. Kysmac Technologies is a software and behavioural analytics provider. We do not give investment advice, trade recommendations, stock tips, or model portfolios. You decide every trade and configure your own risk rules.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Which Indian brokers will Kysmac Guard support?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              We are building official API integrations for Zerodha, Upstox, and Kotak Neo first, with Angel One and Dhan planned next (coming soon). The free CSV Leak Report works with tradebook exports from any Indian broker.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Do I have to share my broker password with Kysmac?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              Never. You log in on your broker's own official page, which issues a limited daily access token encrypted with your per-user key. Guard can only place or modify protective orders and cannot withdraw funds. You can disconnect in one click anytime.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>How does the "next month is free" guarantee work?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              At the end of each billing cycle, Kysmac generates a transparent Monthly Proof Statement detailing every rule-break intervention and documented loss prevented. If those documented savings do not exceed your ₹499 monthly fee, your next month is automatically free.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Are the numbers shown on this website real customer returns?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              No. Every chart, rupee figure, and activity log shown in the product preview above is clearly labelled illustrative sample data so you can see how the Leak Report and Guard interface work.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Waitlist -->
+    <section id="waitlist" class="section-carbon">
+      <div class="container">
+        <div class="waitlist-box">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>EARLY ACCESS</div>
+            <h2 class="h2" style="font-size:clamp(26px,3.6vw,38px);">Get your free Leak Report &amp; early Guard access.</h2>
+            <p class="lead" style="margin-top:14px;">
+              We are onboarding Indian F&amp;O traders in small batches to verify every broker integration thoroughly. Leave your email and broker — we'll reach out when your slot opens.
+            </p>
+            <p style="font-size:12.5px;color:var(--text-light-dim);margin-top:16px;">
+              Zero spam. No cold calls. No stock tips. Ever.
+            </p>
+          </div>
+
+          <form id="waitlistForm" class="form-grid" novalidate>
+            <div class="field">
+              <label for="wlEmail">Email Address</label>
+              <input id="wlEmail" name="email" type="email" placeholder="you@example.com" required autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="wlBroker">Primary Indian Broker</label>
+              <select id="wlBroker" name="broker">
+                <option value="Zerodha">Zerodha</option>
+                <option value="Upstox">Upstox</option>
+                <option value="Kotak Neo">Kotak Neo</option>
+                <option value="Angel One (Coming Soon)">Angel One (Coming Soon)</option>
+                <option value="Dhan (Coming Soon)">Dhan (Coming Soon)</option>
+                <option value="Other Indian Broker">Other Indian Broker</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wlSegment">Primary Focus</label>
+              <select id="wlSegment" name="segment">
+                <option value="Nifty / Bank Nifty Options & F&O">Nifty / Bank Nifty Options &amp; F&amp;O</option>
+                <option value="NSE Intraday Equities">NSE Intraday Equities</option>
+                <option value="MCX Commodities">MCX Commodities</option>
+                <option value="Long-Term Investing (Phase 2)">Long-Term Investing (Phase 2)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:4px;">Request Early Access →</button>
+            <div id="waitlistStatus" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#top" class="brand-link">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="#13161E"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+  <path d="M16 14H24V50H16V14Z" fill="#F7F6F2"/>
+  <path d="M27.5 31.2L43.5 14H52.5L35.2 32.5L27.5 31.2Z" fill="#D4A853"/>
+  <path d="M31.5 30.8L52.5 50H42.8L26.5 34.8L31.5 30.8Z" fill="#F7F6F2"/>
+  <rect x="16" y="46.5" width="8" height="3.5" fill="#D4A853"/>
+</svg>
+          <span class="brand-wordmark">KYSMAC</span>
+        </a>
+        <div class="footer-links">
+          <a href="#leak-report">Leak Report</a>
+          <a href="#guard">Guard</a>
+          <a href="#security">Security</a>
+          <a href="#pricing">Pricing</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <div class="footer-entity">
+          Kysmac Technologies · Sole Proprietorship · Udyam Registration: UDYAM-TN-13-0045431 · Tamil Nadu, India · kysmac.com
+        </div>
+        <p style="margin:0;">
+          <strong>Disclaimer:</strong> Kysmac Technologies builds behavioural analytics and trader-configured risk-protection software. Kysmac Technologies is <strong>not</strong> registered with the Securities and Exchange Board of India (SEBI) as an Investment Adviser (IA), Research Analyst (RA), Portfolio Manager, or Stock Broker. Nothing on this website constitutes investment advice, a trade recommendation, or a guarantee of profit or protection against market losses. Derivatives (F&amp;O) trading carries substantial risk of capital loss. All product visuals, charts, and rupee figures shown on this site are clearly labelled illustrative sample data. Broker names (Zerodha, Upstox, Kotak Neo, Angel One, Dhan) are referenced purely to describe planned or supported API compatibility and do not imply endorsement or partnership.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
